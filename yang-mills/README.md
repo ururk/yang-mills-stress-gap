@@ -2,6 +2,12 @@
 
 **The positive lower gap remains open.** The new local results connect the [November existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L29) to the exact [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). The theorem is an explicit input to the Lean proofs. Its full proof was not built here.
 
+## Two estimates on the interacting Wilson law
+
+[Opposite plaquettes](Plaquettes.md) gives a finite-box test involving pairs of elementary plaquettes. The two strips containing them have partially weakened couplings. [Seam.target_of_plaquettes](SeamTarget.lean) gives the precise sufficient estimate and [Seam.short_scale](SeamTarget.lean) proves that it must fail at sufficiently small physical sizes. The further reduction to equal weakenings at the end of the guide remains a mathematical argument.
+
+[Energy response](Energy.md) describes the first coupling at which the pressure test reaches its threshold. [Flow.energy_witnesses](FlowFrequency.lean) forces positive differences of mean action density on a positive fraction of the dyadic scales, at couplings chosen separately for those scales. [Flow.target_of_energy](FlowRungs.lean) identifies a sufficient upper bound on specific intervals. Establishing either sufficient estimate at the required physical sizes remains open.
+
 ## What the test size tells us
 
 [Physical.finite_rate](ScaleFloor.lean) proves that on a realized construction the three-length defect is eventually **at least** $e^{-ML}$ for some finite $M>0$. [Physical.no_early_test](ScaleWindow.lean) therefore rules out successful pressure tests shrinking to zero physical size. A [bounded physical size](Scale.md) would suffice for the gap, even if the lattice side varies with the mesh. Proving that a test succeeds at such a size remains open.
@@ -84,9 +90,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 491 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 571 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 2,818 local constants across 191 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 3,084 local constants across 217 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 

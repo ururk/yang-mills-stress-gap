@@ -178,7 +178,7 @@ def view (d : ℕ) (i : Fin H) (U : Configuration g l) : Configuration g l :=
   fun e => U (e.1 + center l d i, e.2)
 
 omit [NeZero H] in
-private theorem translated (d : ℕ) (i : Fin H) (U : Configuration g l) :
+theorem translated (d : ℕ) (i : Fin H) (U : Configuration g l) :
     energy d (view d i U) + energy d (timeMirrorLinks (view d i U)) =
       ∑ p : Site l × Directions, (weight d (back d i (p.1,p.2.val.2)) +
         weight d (mirror (back d i (p.1,p.2.val.2)))) * face U p := by

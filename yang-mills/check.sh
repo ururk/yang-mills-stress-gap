@@ -85,8 +85,9 @@ python3 -I - <<'PY'
 import pathlib,re
 s=pathlib.Path("audit.log").read_text()
 decls=re.findall(r"^#print axioms (\S+)",pathlib.Path("Audit.lean").read_text(),re.M)
+s=s.replace("does not depend on any axioms","depends on axioms: []")
 entries=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",s)
-assert len(set(decls))==len(decls)==491 and [x[0] for x in entries]==decls
+assert len(set(decls))==len(decls)==571 and [x[0] for x in entries]==decls
 for name,axioms in entries:
     expected={'propext','Classical.choice','Quot.sound'}
     if name in {'WilsonCut.mirror_involutive', 'WilsonStrip.center_next',
@@ -95,8 +96,10 @@ for name,axioms in entries:
                 'Rect.boundary', 'Rect.center_next', 'Rect.shift_end', 'Rect.on_cube'}:
         expected.remove('Classical.choice')
     if name in {'Pressure.along_double', 'Pressure.frame_along', 'Pressure.frame_grow',
-                'Pressure.frame_start'}:
+                'Pressure.frame_start', 'Flow.size_next', 'Seam.step_current'}:
         expected={'propext'}
-    assert set(axioms.replace(' ','').replace('\n','').split(','))==expected,name
-print("All 491 axiom audits passed.")
+    if name in {'Seam.step_ge', 'Seam.step_le'}:
+        expected=set()
+    assert set(axioms.replace(' ','').replace('\n','').split(',')) - {''} == expected,name
+print("All 571 axiom audits passed.")
 PY

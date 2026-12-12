@@ -71,4 +71,20 @@ theorem loop_integral (w : Triple X) {H : ℕ} [NeZero H]
   · unfold localFactor
     fun_prop
 
+/-- The half-strip weights may vary separately on each strip. -/
+theorem varying {H : ℕ} [NeZero H] (w : Fin H → Triple X)
+    (ls : List (Kernel X)) (hlen : ls.length = H) (F : Fin H → Triple X)
+    (he : ∀ i : Fin H, (ls[i.val]'(by omega)) = strip μ (w i) (F i)) :
+    loop μ id ls =
+      (∫ z : Arrays (Fin H) X, ∏ i : Fin H, localFactor (w i) (F i) (z.1 i) (z.1 (i+1))
+        (z.2.1 i) (z.2.2.1 i) (z.2.2.2 i) ∂arraysLaw (Fin H) μ).re := by
+  rw [cycle_integral μ ls hlen, arrays_integral μ]
+  · apply congrArg Complex.re
+    apply integral_congr_ae
+    filter_upwards with x
+    simp only [he, strip_apply]
+    exact independent μ (fun i => localFactor (w i) (F i) (x i) (x (i+1)))
+  · unfold localFactor
+    fun_prop
+
 end Thermal
