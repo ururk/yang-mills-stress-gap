@@ -43,7 +43,13 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Rect.partition_eq && decls.contains `Rect.pressure_law &&
       decls.contains `Pressure.measured_double && decls.contains `Pressure.finite_seed &&
       decls.contains `Pressure.compare_seed && decls.contains `WilsonStrip.box_ratio &&
-      decls.contains `WilsonStrip.estimate && decls.contains `WilsonStrip.target_of_seed do
+      decls.contains `WilsonStrip.estimate && decls.contains `WilsonStrip.target_of_seed &&
+      decls.contains `Physical.finite_rate && decls.contains `Physical.target_of_window &&
+      decls.contains `Physical.no_early_test && decls.contains `Physical.critical_above &&
+      decls.contains `Signs.flat_count && decls.contains `Signs.cost &&
+      decls.contains `Signs.factor && decls.contains `Signs.fits &&
+      decls.contains `Signs.no_bounded_test && decls.contains `Signs.transfer_test &&
+      decls.contains `Signs.moment && decls.contains `Signs.transfer do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

@@ -1,6 +1,34 @@
 # A discrete factor obstructs the absolute pressure test
 
-**This is a mathematical argument, without Lean verification.** For the allowed gauge group below, the fixed-scale pressure drop has lower limit at least $45\log 2$ as the mesh tends to zero. This rules out a universal starting bound of $1/1000$ for [Pressure.double](PressureDouble.lean) on the full gauge image. The sign factor’s contribution vanishes in the [three-length test](Thermal.md) in the ordered limit.
+**Two results are verified in Lean.** A sufficiently suppressed independent sign factor obstructs every direct test of bounded physical size. It can be removed in the three-length comparison. Separately, an exact projection argument transfers the full per-group conclusion from an interacting group to a compatible sign extension, with no suppression hypothesis. The concrete matrix example below illustrates the assumptions. Its embedding, Lie algebra calculation and numerical running coefficient remain informal.
+
+## What the formal proofs assume
+
+Let $h$ denote the interacting group and $g$ the extended group. [Signs.Split](SignSplitLaw.lean) requires a measurable surjective homomorphism $\phi:h\times\mathbb Z/2\to g$ of their matrix images. With normalized Wilson cost $w(u)=1-\operatorname{ReTr}(u)/\dim(\text{representation})$, assume
+
+$$
+w_g(\phi(u,a))=c\,w_h(u)+q\,\mathbf{1}_{a\ne 0}.
+$$
+
+The code calls the penalty $q$ by the name `r`. In the example below $r$ denotes the **block multiplicity**, so $c=2/102$ and $q=200/102$.
+
+### Pressure comparison
+
+[Signs.factor](SignSplit.lean) proves exact partition factorization with coupling $c\beta$ on $h$ and negative plaquette weight $z=e^{-q\beta}$ on the sign factor. [Signs.flat_count](SignFlat.lean) proves the count on a finite torus by decomposing a flat field into a gradient and four seam values. [Signs.cost](SignWeight.lean) bounds the contribution of all nonflat configurations. On every box with $V$ sites these results give
+
+$$
+0\le\log Z_g-\log Z_h-(3-3V)\log 2\le 6Ve^{-q\beta}.
+$$
+
+[Signs.floor_bound](SignBarrier.lean) consequently bounds the [lattice cube test](Scale.md) below by $45\log 2-96(2t)^4 e^{-q\beta}$. Here $2t$ is the smaller side length in lattice units. For $q>0$ and $q\,b_0>4$, where $b_0$ is the limiting slope of $\beta/\log D$, [Signs.suppression](SignSlope.lean) gives $D^4 e^{-q\beta}\to0$. At each fixed period and for every fixed $K$, the lower bound tends to $45\log2$ uniformly for $2\le t\le KD$. In particular, [Signs.no_bounded_test](SignBarrier.lean) excludes a direct pass there on all sufficiently fine meshes.
+
+The same bound on nonflat configurations gives the [affine comparison](SignCompare.lean) on the required rectangles. The constant and volume terms cancel in the three-length log ratio. [Signs.transfer_test](SignBarrier.lean) shows that a passing test for $h$ at the induced couplings on the required meshes supplies [Physical.Tracks](ScaleWindow.lean) for $g$. The threshold $q\,b_0>4$ is sufficient for this estimate. A [separate mathematical argument](SignPressure.md) removes that restriction by subtracting a further bulk term. This strengthening has not been verified in Lean.
+
+### Exact transfer of the continuum witnesses
+
+[Signs.transfer](SignTransfer.lean) proves $\mathrm{Solves}(h)\Rightarrow\mathrm{Solves}(g)$ for the [full existential statement for one group](SignHierarchy.lean). It assumes the split law, $c>0$, a continuous homomorphism $\pi:g\to h$ with $\pi(\phi(u,a))=u$, and a [normalized equivariant real linear identification](SignGeometry.lean) of the Lie algebras. In the block example the identification is $X\mapsto\operatorname{diag}(\sqrt{d/2}\,X,0)$, with normalization fixed by the trace form. The proof does not derive these data for general disconnected groups.
+
+Start with the solution on $h$. [Signs.pull](SignFamily.lean) preserves the periods, mesh and insertion stencils, projects each link by $\pi$ and uses $\beta_g=\beta_h/c$. [Signs.moment](SignMoment.lean) cancels the entire sign partition function between numerator and denominator of each projected expectation at finite cutoff. Thus every finite moment and smeared limit agrees. [Signs.transport](SignHierarchy.lean) preserves the field hierarchy, stress tensor, spectral projections and both gap witnesses. The identification of Lie algebras preserves the trace amplitude and invariant curvature sectors. This argument constructs one family on $g$ from a solution on $h$. It gives no gap for a prescribed unrelated family on $g$ and still requires the solution on $h$.
 
 ## The group and the coupling
 

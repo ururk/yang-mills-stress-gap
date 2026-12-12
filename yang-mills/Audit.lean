@@ -1,3 +1,21 @@
+import ScaleBarrier
+import ScaleFloor
+import ScaleSlope
+import ScaleUnits
+import ScaleWindow
+import SignBarrier
+import SignBase
+import SignCompare
+import SignFamily
+import SignFlat
+import SignGeometry
+import SignHierarchy
+import SignMoment
+import SignSlope
+import SignSplit
+import SignSplitLaw
+import SignTransfer
+import SignWeight
 import PressureTarget
 import ThermalPressure
 import CutPredict
@@ -470,3 +488,46 @@ import FalseTransfer
 #print axioms Rect.sizes_mono
 #print axioms Rect.oriented_space
 #print axioms Rect.on_cube
+#print axioms Physical.critical_above
+#print axioms Physical.critical
+#print axioms Physical.even_period
+#print axioms Physical.finite_rate
+#print axioms Physical.below_slope
+#print axioms Physical.scale_test
+#print axioms Physical.scale_ratio
+#print axioms Physical.speed_pos
+#print axioms Physical.bounded_test
+#print axioms Physical.direct
+#print axioms Physical.fixed_size
+#print axioms Physical.large_period
+#print axioms Physical.tracks_rate
+#print axioms Physical.scale_floor
+#print axioms Physical.no_early_test
+#print axioms Physical.target_of_window
+#print axioms Signs.floor_bound
+#print axioms Signs.floor_uniform
+#print axioms Signs.no_bounded_test
+#print axioms Signs.no_direct
+#print axioms Signs.transfer_test
+#print axioms Signs.card_sites
+#print axioms Signs.log_split
+#print axioms Signs.fits_at
+#print axioms Signs.fits
+#print axioms Signs.regular
+#print axioms Signs.flat_count
+#print axioms Signs.Frame.rank
+#print axioms Signs.Frame.admissible
+#print axioms Signs.transport
+#print axioms Signs.moment
+#print axioms Signs.running
+#print axioms Signs.suppression
+#print axioms Signs.Split.inv
+#print axioms Signs.Split.face
+#print axioms Signs.Split.boltzmann
+#print axioms Signs.coin_integral
+#print axioms Signs.factor
+#print axioms Signs.Split.one_link
+#print axioms Signs.Split.merge_mp
+#print axioms Signs.transfer
+#print axioms Signs.partition_pos
+#print axioms Signs.cost
