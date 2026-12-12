@@ -68,7 +68,19 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Mirror.small_move && decls.contains `Mirror.move_upper &&
       decls.contains `Mirror.move_lower && decls.contains `Mirror.perturbed &&
       decls.contains `Mirror.entropy && decls.contains `Mirror.log_floor &&
-      decls.contains `Mirror.bulk && decls.contains `Mirror.running_obstruction do
+      decls.contains `Mirror.bulk && decls.contains `Mirror.running_obstruction &&
+      decls.contains `Slice.sandwich && decls.contains `Slice.identity &&
+      decls.contains `Slice.info_physical && decls.contains `Slice.info_test &&
+      decls.contains `Slice.short_scale && decls.contains `Slice.target_of_affinity &&
+      decls.contains `Slice.chain && decls.contains `Slice.log_odds &&
+      decls.contains `Slice.pin_physical && decls.contains `Slice.attained &&
+      decls.contains `Slice.sum_square && decls.contains `Slice.target_of_budget &&
+      decls.contains `Slice.short_links && decls.contains `Slice.target_of_local &&
+      decls.contains `Slice.scale && decls.contains `Slice.rate_obstruction &&
+      decls.contains `Slice.fourth_power && decls.contains `Slice.target_of_power &&
+      decls.contains `Slice.average_compare && decls.contains `Slice.average_bound &&
+      decls.contains `Slice.mean_bound && decls.contains `Slice.weight_eq &&
+      decls.contains `Slice.mean_info && decls.contains `Slice.target_of_mean do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

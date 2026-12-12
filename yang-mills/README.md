@@ -2,6 +2,12 @@
 
 **The positive lower gap remains open.** The new local results connect the [November existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L29) to the exact [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). The theorem is an explicit input to the Lean proofs. Its full proof was not built here.
 
+## Dependence between opposite slices
+
+[Two spatial sections of a Wilson box](Slices.md) give a test at the original coupling. The [averaged version](SliceMeanTarget.lean) uses a weighted sum of squared changes in pinned free energies. The [power law version](SliceTail.lean) shows that a bound of $CD/h^4$ on paired link responses would suffice at suitable physical sizes, where $D$ is inverse lattice spacing and $2h$ is the separation in lattice units. [Slice.rate_obstruction](SliceRate.lean) shows why a fixed rate in lattice units cannot hold throughout refinement. Proving the required estimate on a realized family remains open.
+
+A separate [strong-coupling calculation](SliceMixing.md) derives an explicit finite-volume estimate for $18|\beta|<1$. This calculation is outside the Lean audit.
+
 ## A reflection test for the interacting Wilson law
 
 [Matched plaquettes](Mirror.md) uses a single weakening parameter. Each plaquette is paired with its reflection across the box. [Mirror.target_of_matched](MirrorTarget.lean) shows that an integral bound suffices on a realized trajectory. [Mirror.short_scale](MirrorTarget.lean) quantifies how often the bound fails at small physical sizes. [Mirror.running_obstruction](MirrorBarrier.lean) proves that a particular upper estimate from homogeneous partition functions is too large at every size on fine meshes. Proving decay of the actual correlation remains open.
@@ -94,9 +100,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 663 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 788 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 3,342 local constants across 247 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 3,618 local constants across 279 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 

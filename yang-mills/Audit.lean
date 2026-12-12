@@ -1,3 +1,35 @@
+import SliceAffinity
+import SliceAverage
+import SliceAverageScalar
+import SliceBase
+import SliceBudget
+import SliceChain
+import SliceChange
+import SliceCross
+import SliceEnumeration
+import SliceFreeze
+import SliceFrozen
+import SliceInfo
+import SliceKernel
+import SliceLocal
+import SliceLocalTarget
+import SliceMean
+import SliceMeanTarget
+import SliceOdds
+import SlicePath
+import SlicePhysical
+import SlicePins
+import SlicePressure
+import SliceRate
+import SliceResponse
+import SliceRows
+import SliceScalar
+import SliceScale
+import SliceSeparated
+import SliceTail
+import SliceTarget
+import SliceTerminal
+import SliceWilson
 import MirrorAverage
 import MirrorBarrier
 import MirrorBase
@@ -759,3 +791,128 @@ import FalseTransfer
 #print axioms Mirror.budget_cont
 #print axioms Mirror.speed
 #print axioms Mirror.budget_nonneg
+#print axioms Thermal.arrays_integral
+#print axioms Thermal.independent
+#print axioms Slice.sandwich
+#print axioms Slice.weight_cont
+#print axioms Slice.average_cont
+#print axioms Slice.average_bound
+#print axioms Slice.log_compare
+#print axioms Slice.average_compare
+#print axioms Slice.row_square
+#print axioms Slice.budget_of_rows
+#print axioms Slice.budget_test
+#print axioms Slice.target_of_budget
+#print axioms Slice.within
+#print axioms Slice.telescope
+#print axioms Slice.cell_bound
+#print axioms Slice.pointwise
+#print axioms Slice.chain
+#print axioms Slice.log_pin
+#print axioms Slice.attained
+#print axioms Slice.product_cross
+#print axioms Slice.log_odds
+#print axioms Slice.enumerate_step
+#print axioms Slice.enumerate_fresh
+#print axioms Slice.mem_boundary
+#print axioms Slice.boundary_card
+#print axioms Slice.freeze_cont
+#print axioms Slice.freeze_mp
+#print axioms Slice.separate
+#print axioms Slice.pin_physical
+#print axioms Slice.joint_cont
+#print axioms Slice.joint_pos
+#print axioms Slice.joint_norm
+#print axioms Slice.definite
+#print axioms Slice.row_pos
+#print axioms Slice.contrast_cont
+#print axioms Slice.root_cont
+#print axioms Slice.root_eq
+#print axioms Slice.affinity_pos
+#print axioms Slice.log_affinity
+#print axioms Slice.partition_two
+#print axioms Slice.wave_state
+#print axioms Slice.partition_four
+#print axioms Slice.wave_purity
+#print axioms Slice.weak_controlled
+#print axioms Slice.information_le_bill
+#print axioms Slice.sum_square
+#print axioms Slice.uniform_info
+#print axioms Slice.local_test
+#print axioms Slice.strong_pair
+#print axioms Slice.short_links
+#print axioms Slice.target_of_local
+#print axioms Slice.average_cell
+#print axioms Slice.mean_bound
+#print axioms Slice.weight_eq
+#print axioms Slice.mean_info
+#print axioms Slice.mean_test
+#print axioms Slice.target_of_mean
+#print axioms Slice.pin_mix
+#print axioms Slice.odds_pos
+#print axioms Slice.odds_cont
+#print axioms Slice.integrate_fixed
+#print axioms Slice.inverse_norm
+#print axioms Slice.bill_cap
+#print axioms Slice.info_cap
+#print axioms Slice.uniform_cap
+#print axioms Slice.wave_local
+#print axioms Slice.physical_joint
+#print axioms Slice.physical
+#print axioms Slice.mix_cont
+#print axioms Slice.mix_mp
+#print axioms Slice.pin_cont
+#print axioms Slice.pin_pos
+#print axioms Slice.pin_integral
+#print axioms Slice.mix_mix
+#print axioms Slice.pin_pin
+#print axioms Slice.logs
+#print axioms Slice.affinity_scalar
+#print axioms Slice.state
+#print axioms Slice.identity
+#print axioms Slice.axis_comparison
+#print axioms Slice.axis_info
+#print axioms Slice.pressure
+#print axioms Slice.info_test
+#print axioms Slice.affinity_test
+#print axioms Slice.weaken
+#print axioms Slice.lattice_rate
+#print axioms Slice.rate_obstruction
+#print axioms Slice.fixed_lattice_failure
+#print axioms Slice.response
+#print axioms Slice.compact_int
+#print axioms Slice.integral_cs
+#print axioms Slice.integral_cont
+#print axioms Slice.row_sq
+#print axioms Slice.row_norm
+#print axioms Slice.row_cont
+#print axioms Slice.gram_cont
+#print axioms Slice.section_cont
+#print axioms Slice.gram_le
+#print axioms Slice.projected_cont
+#print axioms Slice.projected_le
+#print axioms Slice.log_quadratic
+#print axioms Slice.quadratic
+#print axioms Slice.energy_cap
+#print axioms Slice.boundary_card_eq
+#print axioms Slice.boundary_card_le
+#print axioms Slice.scale
+#print axioms Slice.pinned_cont
+#print axioms Slice.separated
+#print axioms Slice.fourth_power
+#print axioms Slice.target_of_power
+#print axioms Slice.witness
+#print axioms Slice.info_witness
+#print axioms Slice.score_le_drop
+#print axioms Slice.short_scale
+#print axioms Slice.target_of_affinity
+#print axioms Slice.terminal
+#print axioms Slice.row_local
+#print axioms Slice.info_physical
+#print axioms Slice.shape_time
+#print axioms Slice.kernel_symm
+#print axioms Slice.kernel_pos
+#print axioms Slice.small_box
+#print axioms Slice.large_box
+#print axioms Slice.small_pos
+#print axioms Slice.large_pos

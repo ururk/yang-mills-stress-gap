@@ -2,6 +2,12 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
+## Dependence between opposite slices
+
+[Two spatial sections of a Wilson box](yang-mills/Slices.md) give a test at the original coupling. The [averaged version](yang-mills/SliceMeanTarget.lean) uses a weighted sum of squared changes in pinned free energies. The [power law version](yang-mills/SliceTail.lean) shows that a bound of $CD/h^4$ on paired link responses would suffice at suitable physical sizes, where $D$ is inverse lattice spacing and $2h$ is the separation in lattice units. [Slice.rate_obstruction](yang-mills/SliceRate.lean) shows why a fixed rate in lattice units cannot hold throughout refinement. Proving the required estimate on a realized family remains open.
+
+A separate [strong-coupling calculation](yang-mills/SliceMixing.md) derives an explicit finite-volume estimate for $18|\beta|<1$. This calculation is outside the Lean audit.
+
 ## A reflection test for the interacting Wilson law
 
 [Matched plaquettes](yang-mills/Mirror.md) uses a single weakening parameter. Each plaquette is paired with its reflection across the box. [Mirror.target_of_matched](yang-mills/MirrorTarget.lean) shows that an integral bound suffices on a realized trajectory. [Mirror.short_scale](yang-mills/MirrorTarget.lean) quantifies how often the bound fails at small physical sizes. [Mirror.running_obstruction](yang-mills/MirrorBarrier.lean) proves that a particular upper estimate from homogeneous partition functions is too large at every size on fine meshes. Proving decay of the actual correlation remains open.
@@ -90,7 +96,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [663 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [788 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -98,7 +104,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 3,342 logical constants from 247 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 3,618 logical constants from 279 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

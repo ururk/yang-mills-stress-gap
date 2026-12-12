@@ -17,7 +17,7 @@ def localFactor (w F : Triple X) (x y t a b : X) : ℂ :=
 variable [TopologicalSpace.MetrizableSpace X] [CompactSpace X] [BorelSpace X]
   (μ : Measure X) [IsProbabilityMeasure μ]
 
-private theorem arrays_integral {I : Type} [Fintype I]
+theorem arrays_integral {I : Type} [Fintype I]
     (f : Arrays I X → ℂ) (hf : Continuous f) :
     (∫ z, f z ∂arraysLaw I μ) =
       ∫ x, ∫ t, ∫ a, ∫ b, f (x,t,a,b) ∂Measure.pi (fun _ => μ)
@@ -41,7 +41,7 @@ private theorem arrays_integral {I : Type} [Fintype I]
       (HasCompactSupport.of_compactSpace _)
 
 omit [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [CompactSpace X] [BorelSpace X] in
-private theorem independent {I : Type} [Fintype I] (g : I → X → X → X → ℂ) :
+theorem independent {I : Type} [Fintype I] (g : I → X → X → X → ℂ) :
     (∏ i, ∫ t, ∫ a, ∫ b, g i t a b ∂μ ∂μ ∂μ) =
       ∫ t : I → X, ∫ a : I → X, ∫ b : I → X, ∏ i, g i (t i) (a i) (b i)
         ∂Measure.pi (fun _ => μ) ∂Measure.pi (fun _ => μ) ∂Measure.pi (fun _ => μ) := by
