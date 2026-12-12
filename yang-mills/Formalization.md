@@ -4,6 +4,12 @@
 
 [Choosing a single gapped phase](PhaseSelection.md) gives a second route to the target. It tests unselected joint expectations of multiple pairs at widely spaced positions. In this version, only one phase needs a lower gap. The phase may be chosen after passage to the continuum. The required sign estimate is open.
 
+## A shrinking interval of Wilson actions
+
+For a group with simple Lie algebra, [the action shell](Orbit.md) omits at most a fraction $2e^{-MV}$ of the Wilson weight for any fixed $M>0$ once $\beta$ is sufficiently large, uniformly over rectangular tori with $V$ sites and sides at least two. [Orbit.core_iff](OrbitCore.lean) shows that the existence of a successful bounded-size pressure test is unchanged if both integrals are restricted to this interval. [Orbit.target_of_shell](OrbitCore.lean) gives the exact conditional theorem. Controlling the pressure difference within the interval remains open.
+
+[Gauge fixing](OrbitLoops.lean) also reduces each spatial section from $3V_s$ links to $2V_s+1$ variables without changing its information about the opposite section.
+
 ## Dependence between opposite slices
 
 [Two spatial sections of a Wilson box](Slices.md) give a test at the original coupling. The [averaged version](SliceMeanTarget.lean) uses a weighted sum of squared changes in pinned free energies. The [power law version](SliceTail.lean) shows that a bound of $CD/h^4$ on paired link responses would suffice at suitable physical sizes, where $D$ is inverse lattice spacing and $2h$ is the separation in lattice units. [Slice.rate_obstruction](SliceRate.lean) shows why a fixed rate in lattice units cannot hold throughout refinement. Proving the required estimate on a realized family remains open.
@@ -90,7 +96,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 788 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 908 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -102,4 +108,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 3,618 checked constants from 279 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 3,851 checked constants from 314 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

@@ -80,7 +80,21 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Slice.fourth_power && decls.contains `Slice.target_of_power &&
       decls.contains `Slice.average_compare && decls.contains `Slice.average_bound &&
       decls.contains `Slice.mean_bound && decls.contains `Slice.weight_eq &&
-      decls.contains `Slice.mean_info && decls.contains `Slice.target_of_mean do
+      decls.contains `Slice.mean_info && decls.contains `Slice.target_of_mean &&
+      decls.contains `Orbit.energy && decls.contains `Orbit.pin_move &&
+      decls.contains `Orbit.tree && decls.contains `Orbit.fix_law &&
+      decls.contains `Orbit.trim_information && decls.contains `Orbit.target_of_loops &&
+      decls.contains `Orbit.power_ball && decls.contains `Orbit.rate &&
+      decls.contains `Orbit.late_density && decls.contains `Orbit.low_fix &&
+      decls.contains `Orbit.restrict_fix && decls.contains `Orbit.negligible &&
+      decls.contains `Orbit.asymptotic && decls.contains `Orbit.window_iff &&
+      decls.contains `Orbit.low_iff && decls.contains `Orbit.too_short &&
+      decls.contains `Orbit.target_of_low && decls.contains `Orbit.target_of_sublevel &&
+      decls.contains `Orbit.cooling && decls.contains `Orbit.flat_cost &&
+      decls.contains `Orbit.above_band && decls.contains `Orbit.below_band &&
+      decls.contains `Orbit.shell_mass && decls.contains `Orbit.shell_log &&
+      decls.contains `Orbit.running_core && decls.contains `Orbit.core_iff &&
+      decls.contains `Orbit.target_of_shell do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls
