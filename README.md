@@ -2,9 +2,13 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
+## How much of the pressure cancels?
+
+[Packing disjoint pairs of opposite sections](yang-mills/Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the bound grows as $t^3(1+\log\beta)$. [Balance.uniform](yang-mills/BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](yang-mills/BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](yang-mills/BalanceTarget.lean). That estimate remains open.
+
 ## A shrinking interval of Wilson actions
 
-For a group with simple Lie algebra, [the action shell](yang-mills/Orbit.md) omits at most a fraction $2e^{-MV}$ of the Wilson weight for any fixed $M>0$ once $\beta$ is sufficiently large, uniformly over rectangular tori with $V$ sites and sides at least two. [Orbit.core_iff](yang-mills/OrbitCore.lean) shows that the existence of a successful bounded-size pressure test is unchanged if both integrals are restricted to this interval. [Orbit.target_of_shell](yang-mills/OrbitCore.lean) gives the exact conditional theorem. Controlling the pressure difference within the interval remains open.
+For a group with simple Lie algebra, [the action shell](yang-mills/Orbit.md) omits at most a fraction $2e^{-MV}$ of the Wilson weight for any fixed $M>0$ once $\beta$ is sufficiently large, uniformly over rectangular tori with $V$ sites and sides at least two. [Orbit.core_iff](yang-mills/OrbitCore.lean) shows that the existence of a successful bounded-size pressure test is unchanged if both integrals are restricted to this interval. [Orbit.target_of_shell](yang-mills/OrbitCore.lean) gives the exact conditional theorem. The [surface estimate](yang-mills/BalanceRate.lean) also applies to this interval. An absolute bound at the required threshold remains open.
 
 [Gauge fixing](yang-mills/OrbitLoops.lean) also reduces each spatial section from $3V_s$ links to $2V_s+1$ variables without changing its information about the opposite section.
 
@@ -102,7 +106,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [908 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [947 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -110,7 +114,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 3,851 logical constants from 314 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 3,955 logical constants from 327 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

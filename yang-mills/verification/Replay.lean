@@ -94,7 +94,14 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Orbit.above_band && decls.contains `Orbit.below_band &&
       decls.contains `Orbit.shell_mass && decls.contains `Orbit.shell_log &&
       decls.contains `Orbit.running_core && decls.contains `Orbit.core_iff &&
-      decls.contains `Orbit.target_of_shell do
+      decls.contains `Orbit.target_of_shell &&
+      decls.contains `Balance.trial && decls.contains `Balance.pack &&
+      decls.contains `Balance.budget && decls.contains `Balance.surface &&
+      decls.contains `Balance.thermo && decls.contains `Balance.rate &&
+      decls.contains `Balance.shell_surface && decls.contains `Balance.uniform &&
+      decls.contains `Balance.upper && decls.contains `Balance.decay &&
+      decls.contains `Balance.fixed_iff && decls.contains `Balance.window_iff &&
+      decls.contains `Balance.separation && decls.contains `Balance.target_of_fixed do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

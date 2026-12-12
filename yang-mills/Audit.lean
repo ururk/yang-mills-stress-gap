@@ -1,3 +1,16 @@
+import BalanceAreaLimit
+import BalanceAreaLimitRunning
+import BalanceDecay
+import BalanceEntropy
+import BalanceLimit
+import BalancePack
+import BalancePair
+import BalanceRate
+import BalanceSection
+import BalanceSurface
+import BalanceTarget
+import BalanceThermo
+import BalanceWindow
 import OrbitAction
 import OrbitBall
 import OrbitBand
@@ -1071,3 +1084,42 @@ import FalseTransfer
 #print axioms Orbit.window_iff
 #print axioms Orbit.running_discard
 #print axioms Orbit.low_to_full
+#print axioms Balance.area_even
+#print axioms Balance.area_limit
+#print axioms Balance.area_running
+#print axioms Balance.total_nonneg
+#print axioms Balance.decay
+#print axioms Balance.entropy_test
+#print axioms Balance.trial
+#print axioms Balance.packed_trial
+#print axioms Balance.limit
+#print axioms Balance.excess
+#print axioms Balance.pack
+#print axioms Balance.marginal_nonneg
+#print axioms Balance.pair_eq
+#print axioms Balance.rate
+#print axioms Balance.shell_surface
+#print axioms Balance.uniform
+#print axioms Balance.sites
+#print axioms Balance.local_eq
+#print axioms Balance.likelihood_cont
+#print axioms Balance.log_mean
+#print axioms Balance.average_nonneg
+#print axioms Balance.budget
+#print axioms Balance.info_bound
+#print axioms Balance.surface
+#print axioms Balance.separation
+#print axioms Balance.target_of_fixed
+#print axioms Balance.drop_eq
+#print axioms Balance.pressure_mono
+#print axioms Balance.thermo
+#print axioms Balance.bulk_le
+#print axioms Balance.lower
+#print axioms Balance.drop_nonneg
+#print axioms Balance.upper
+#print axioms Balance.test
+#print axioms Balance.bounded
+#print axioms Balance.fixed_pass
+#print axioms Balance.small_tail
+#print axioms Balance.fixed_iff
+#print axioms Balance.window_iff
