@@ -4,6 +4,10 @@
 
 [Choosing a single gapped phase](PhaseSelection.md) gives a second route to the target. It tests unselected joint expectations of multiple pairs at widely spaced positions. In this version, only one phase needs a lower gap. The phase may be chosen after passage to the continuum. The required sign estimate is open.
 
+## What two independent Wilson configurations can show
+
+[Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for the finite-lattice log partition ratio when $0\le\beta\le1/100$. At the growing couplings required for the continuum, [Bond.running](BondRunning.lean) rules out approximations by any bounded number of nonnegative terms invariant under such exchanges. For signed terms [Bond.minimum](BondProjection.lean) computes the exact smallest error. A sufficiently small error at a bounded physical size on a realized family per group would imply the target. That estimate remains open.
+
 ## A pressure test allowing several low-lying states
 
 [The multiplicity test](Cluster.md) allows any fixed integer $k\ge1$. The [conditional proof](ClusterTarget.lean) combines a short-box upper bound with a lower bound at the longest tested time for each transverse box. [Cluster.sign](ClusterExample.lean) shows that the test can cover a suppressed independent sign factor with $k=8$, where the original direct condition fails. [Cluster.target_of_sections](ClusterSections.lean) gives sufficient conditions using an approximation of rank at most $k$ and agreement of nearly uniform labels on opposite sections. Establishing those conditions for the interacting theory remains open.
@@ -104,7 +108,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,014 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,105 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -116,4 +120,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 4,211 checked constants from 352 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 4,478 checked constants from 382 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

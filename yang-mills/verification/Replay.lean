@@ -110,7 +110,18 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Cluster.gram_label && decls.contains `Cluster.purity_labels &&
       decls.contains `Cluster.rank_norm && decls.contains `Cluster.short_start &&
       decls.contains `Cluster.read_floor && decls.contains `Cluster.target &&
-      decls.contains `Cluster.target_of_sections do
+      decls.contains `Cluster.target_of_sections &&
+      decls.contains `Bond.paths && decls.contains `Bond.good_bound &&
+      decls.contains `Bond.physical && decls.contains `Bond.probe &&
+      decls.contains `Bond.comparison && decls.contains `Bond.mass_estimate &&
+      decls.contains `Bond.probability && decls.contains `Bond.decay &&
+      decls.contains `Bond.exponential && decls.contains `Bond.eventually_large &&
+      decls.contains `Bond.mixed && decls.contains `Bond.complexity &&
+      decls.contains `Bond.running && decls.contains `Bond.project_zero &&
+      decls.contains `Bond.attain && decls.contains `Bond.optimal &&
+      decls.contains `Bond.minimum && decls.contains `Bond.cost_le &&
+      decls.contains `Bond.deficit && decls.contains `Bond.too_short &&
+      decls.contains `Bond.target_of_projection do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

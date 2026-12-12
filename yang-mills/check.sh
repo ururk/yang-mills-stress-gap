@@ -87,14 +87,14 @@ s=pathlib.Path("audit.log").read_text()
 decls=re.findall(r"^#print axioms (\S+)",pathlib.Path("Audit.lean").read_text(),re.M)
 s=s.replace("does not depend on any axioms","depends on axioms: []")
 entries=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",s)
-assert len(set(decls))==len(decls)==1014 and [x[0] for x in entries]==decls
+assert len(set(decls))==len(decls)==1105 and [x[0] for x in entries]==decls
 for name,axioms in entries:
     expected={'propext','Classical.choice','Quot.sound'}
     if name in {'WilsonCut.mirror_involutive', 'WilsonStrip.center_next',
                 'WilsonStrip.mirror_slice', 'WilsonStrip.shift_end', 'Pressure.grow',
                 'Rect.time_involutive', 'Rect.time_shift', 'Rect.mirror_involutive',
                 'Rect.boundary', 'Rect.center_next', 'Rect.shift_end', 'Rect.on_cube',
-                'Orbit.tip_time', 'Orbit.shifted_tip', 'Cluster.clip_eq'}:
+                'Orbit.tip_time', 'Orbit.shifted_tip', 'Cluster.clip_eq', 'Bond.far_time', 'Bond.corners'}:
         expected.remove('Classical.choice')
     if name in {'Pressure.along_double', 'Pressure.frame_along', 'Pressure.frame_grow',
                 'Pressure.frame_start', 'Flow.size_next', 'Seam.step_current', 'Orbit.conjugate', 'Cluster.clip_le', 'Cluster.clip_mono'}:
@@ -102,5 +102,5 @@ for name,axioms in entries:
     if name in {'Seam.step_ge', 'Seam.step_le', 'Cluster.clip_min'}:
         expected=set()
     assert set(axioms.replace(' ','').replace('\n','').split(',')) - {''} == expected,name
-print("All 1014 axiom audits passed.")
+print("All 1105 axiom audits passed.")
 PY
