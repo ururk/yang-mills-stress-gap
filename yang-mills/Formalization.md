@@ -56,9 +56,13 @@ Here $E_i$ is the phase's actual projection-valued energy-momentum measure. No r
 
 Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) give $n^2D(n)\to0$. The example $A(n)=1/n$ in the written proof illustrates why these moment estimates alone cannot supply an exponential bound. The optional shear variant in §2.1 and the finite-cylinder transfer argument in [OneLayer.md](OneLayer.md) are outside this formalization.
 
+## Finite Wilson proof
+
+[The finite-volume guide](FiniteWilson.md) gives the cut, the exact conditional predictor, and the assumptions on the measured token and order of limits. [WilsonCut.uniform_orders](CutOrders.lean) follows from the Wilson density, finite lattice hypotheses and the reflection identity. [WilsonCut.target_of_prediction](CutPredict.lean) additionally assumes one realized construction and a successful fractional comparison on one refinement per simple group. [WilsonCut.Obstruction.no_fraction](CutObstruction.lean) isolates the limitation of the upper bounds with the shifted moment example $A(t)=1/(t+1)$.
+
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 202 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 281 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -70,4 +74,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 1,457 checked constants from 97 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 1,796 checked constants from 119 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

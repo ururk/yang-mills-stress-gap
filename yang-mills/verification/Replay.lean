@@ -34,7 +34,9 @@ def main (modules : List String) : IO Unit := do
       decls.contains `PhaseChoice.train_iff_gap && decls.contains `PhaseChoice.target_of_one_test &&
       decls.contains `PhaseChoice.Ratio.signs_iff_gap &&
       decls.contains `PhaseChoice.Ratio.target_of_one_sign_test &&
-      decls.contains `PhaseChoice.Ratio.limited_iff_common do
+      decls.contains `PhaseChoice.Ratio.limited_iff_common &&
+      decls.contains `WilsonCut.reflection_positive && decls.contains `WilsonCut.uniform_orders &&
+      decls.contains `WilsonCut.Obstruction.no_fraction && decls.contains `WilsonCut.target_of_prediction do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

@@ -2,6 +2,16 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
+## What the finite Wilson measure gives
+
+[Time reflection positivity](yang-mills/CutPositive.lean) holds for the exact Wilson law on an even torus. For a reflected insertion let $A(t)$ be its real two-point function and $\delta A(t)=A(t)-2A(t+2)+A(t+4)$. The [finite-volume proof](yang-mills/FiniteWilson.md) gives upper bounds at every difference order. It also identifies a specific missing **lower** bound,
+
+$$
+(1-q)\delta A(2n)\le\delta^2 A(2n)\quad\text{for a fixed }0<q<1.
+$$
+
+At any successful separation, [log-convexity](yang-mills/CutLoss.lean) gives $\delta A(2n)\le q^{n-1}A(2)$ within the allowed window. [CutPredict](yang-mills/CutPredict.lean) expresses this test using only predictions from two spatial slices. [CutObstruction](yang-mills/CutObstruction.lean) proves that a scalar moment sequence passes every binomial upper bound while failing this lower bound. The outstanding step requires more information about the dynamics.
+
 ## A test for one gapped phase
 
 A single suitable vacuum per simple gauge group suffices for the [Left To Solve target](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). For a specified Wilson limit with the November reconstruction data, [signs_iff_gap](yang-mills/RatioSign.lean#L75) proves that **some phase has a positive gap if and only if a sign criterion holds for finite Wilson expectations**. [The guide](yang-mills/PhaseSelection.md) gives the measurement and its quantifiers. Proving the sign criterion on an actual Yang–Mills trajectory remains open.
@@ -42,7 +52,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [202 declarations](yang-mills/audit.log). Each reports only `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [281 declarations](yang-mills/audit.log). Each reports only `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -50,7 +60,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 1,457 logical constants from 97 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 1,796 logical constants from 119 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

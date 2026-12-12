@@ -8,6 +8,10 @@
 
 [WilsonPair.target_of_one_decay](StressTarget.lean#L43) gives the exact Left To Solve conclusion assuming one realized construction per simple group with this estimate on one refinement. The November reconstruction data used by this argument include a Minkowski stress commutator law and all-phase tube boundary values.
 
+## Finite Wilson estimates
+
+[FiniteWilson.md](FiniteWilson.md) explains the reflection argument directly on the periodic Wilson lattice. [CutPositive.lean](CutPositive.lean) proves reflection positivity and [CutOrders.lean](CutOrders.lean) bounds iterated two-step differences uniformly in the admissible window. [CutPredict.lean](CutPredict.lean) reduces a common gap to a comparison of two boundary predictions. [CutObstruction.lean](CutObstruction.lean) proves that all the binomial upper bounds together still allow the comparison to fail for a scalar moment sequence.
+
 ## Choosing one phase
 
 The original problem needs a single suitable vacuum per group. [PhaseSelection.md](PhaseSelection.md) explains an equivalent test for a gap in at least one phase of a given Wilson limit. [RatioSign.lean](RatioSign.lean) uses one rational parameter and the sign of a combination of finite Wilson expectations at unbounded separations. [Reselect.lean](Reselect.lean) verifies the continuum and trace requirements after changing the vacuum. [SignDegree.lean](SignDegree.lean) shows why restricting the number of pairs can force the stronger common-gap conclusion.
@@ -60,9 +64,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 202 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 281 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 1,457 local constants across 97 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 1,796 local constants across 119 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 

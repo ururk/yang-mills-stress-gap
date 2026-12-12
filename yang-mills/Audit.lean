@@ -1,3 +1,6 @@
+import CutPredict
+import CutOrders
+import CutObstruction
 import SignDegree
 import TrainTarget
 import RadialDecay
@@ -217,3 +220,83 @@ import FalseTransfer
 #print axioms PhaseChoice.Ratio.limited_common
 #print axioms PhaseChoice.Ratio.common_single
 #print axioms PhaseChoice.Ratio.limited_iff_common
+
+#print axioms WilsonCut.compact_unitary
+#print axioms WilsonCut.continuous_energy
+#print axioms WilsonCut.partition_pos
+#print axioms WilsonCut.wilson_integral
+#print axioms WilsonCut.mirror_involutive
+#print axioms WilsonCut.mirrorLinks_involutive
+#print axioms WilsonCut.fixed
+#print axioms WilsonCut.disjoint
+#print axioms WilsonCut.split_energy
+#print axioms WilsonCut.splice_continuous
+#print axioms WilsonCut.resample
+#print axioms WilsonCut.translate_mp
+#print axioms WilsonCut.mirror_mp
+#print axioms WilsonCut.mirror_continuous
+#print axioms WilsonCut.avg_continuous
+#print axioms WilsonCut.avg_fixed
+#print axioms WilsonCut.avg_splice
+#print axioms WilsonCut.mirror_splice
+#print axioms WilsonCut.mapped
+#print axioms WilsonCut.average_left
+#print axioms WilsonCut.haar_gram
+#print axioms WilsonCut.wilson_gram
+#print axioms WilsonCut.reflection_positive
+#print axioms WilsonCut.wilson_probability
+#print axioms WilsonCut.sub_form
+#print axioms WilsonCut.form_symm
+#print axioms WilsonCut.form_cs
+#print axioms WilsonCut.projection
+#print axioms WilsonCut.score_loss
+#print axioms WilsonCut.maximal_score
+#print axioms WilsonCut.compare_iff
+#print axioms WilsonCut.local_time
+#print axioms WilsonCut.translate_energy
+#print axioms WilsonCut.integral_translate
+#print axioms WilsonCut.pair_cross
+#print axioms WilsonCut.tick_raw
+#print axioms WilsonCut.corr_symm
+#print axioms WilsonCut.delta_symm
+#print axioms WilsonCut.half_window
+#print axioms WilsonCut.even_tail_bound
+#print axioms WilsonCut.finite_even_bound
+#print axioms WilsonCut.States.diagonal
+#print axioms WilsonCut.States.midpoint
+#print axioms WilsonCut.States.hankel
+#print axioms WilsonCut.States.centered_bound
+#print axioms WilsonCut.torus_bound
+#print axioms WilsonCut.States.loss
+#print axioms WilsonCut.States.backward
+#print axioms WilsonCut.finite_contraction
+#print axioms WilsonCut.binomial_tail
+#print axioms WilsonCut.binomial_window
+#print axioms WilsonCut.States.tower_exists
+#print axioms WilsonCut.tower_symm
+#print axioms WilsonCut.States.binomial
+#print axioms WilsonCut.uniform_orders
+#print axioms WilsonCut.growing_order
+#print axioms WilsonCut.Obstruction.slow_moment
+#print axioms WilsonCut.Obstruction.tower_pos
+#print axioms WilsonCut.Obstruction.tower_decreases
+#print axioms WilsonCut.Obstruction.all_orders
+#print axioms WilsonCut.Obstruction.window
+#print axioms WilsonCut.Obstruction.ratio_limit
+#print axioms WilsonCut.Obstruction.relative_limit
+#print axioms WilsonCut.Obstruction.exact_fraction
+#print axioms WilsonCut.Obstruction.no_fraction
+#print axioms WilsonCut.corr_limit
+#print axioms WilsonCut.delta_limit
+#print axioms WilsonCut.delta_split
+#print axioms WilsonCut.delta_lower
+#print axioms WilsonCut.cofinal_bound
+#print axioms WilsonCut.geometric
+#print axioms WilsonCut.sparse
+#print axioms WilsonCut.phase_gap
+#print axioms WilsonCut.decays
+#print axioms WilsonCut.target_of_fraction
+#print axioms WilsonCut.compare_delta
+#print axioms WilsonCut.boundary_iff
+#print axioms WilsonCut.predicts_iff
+#print axioms WilsonCut.target_of_prediction
