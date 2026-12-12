@@ -1,6 +1,6 @@
 # Opposite plaquettes and the pressure test
 
-[Seam.target_of_plaquettes](SeamTarget.lean) is a conditional proof of the exact Left To Solve statement. Its new input involves ordinary normalized plaquette energies in finite boxes with two partially weakened strips. [Seam.short_scale](SeamTarget.lean) also gives a lower bound under realization alone. The upper bound at some bounded physical scale remains open. The last section describes a further mathematical argument that still needs formalization.
+[Seam.target_of_plaquettes](SeamTarget.lean) is a conditional proof of the exact Left To Solve statement. Its new input involves ordinary normalized plaquette energies in finite boxes with two partially weakened strips. [Seam.short_scale](SeamTarget.lean) also gives a lower bound under realization alone. The upper bound at some bounded physical scale remains open. The [equal-coupling test](Mirror.md) now has a separate Lean proof.
 
 ## The four experiments
 
@@ -81,28 +81,4 @@ $$
 
 ## A further reduction with equal couplings
 
-**Mathematical argument, outside the current Lean verification.** For $h\ge2$, it suffices to use equal weakenings and matched reflected pairs, averaged over the common weakening. This reduces the number of distinct measurements. Proving the resulting estimate remains open.
-
-Fix one box. Reflect through the two time slices halfway between the centers, at $c\pm h$ modulo $4h$. Spatial plaquettes based at time $r$ move to time $2(c+h)-r$, and temporal ones move to $2(c+h)-r-1$. Inverting temporal links preserves Haar measure and real plaquette traces under this reflection. Write $\theta p$ for the reflected face. The supports of the marked strips lie in opposite halves and avoid the separating planes.
-
-Hold fixed the spatial links $B$ on the two separating slices. Each remaining link belongs to just one half. Give the common spatial boundary plaquettes half weight in each half action. The two half integrals are related by reflection, which fixes the spatial boundary data. If $f_s(B)$ is the first half integral with weakening $s$, then in real $L^2$ of the boundary Haar law
-
-$$
-Z(s,t)=\langle f_s,f_t\rangle,\qquad v_s=f_s/\|f_s\|_2,\qquad
-I=-2\log\langle v_0,v_1\rangle .
-$$
-
-At equal weakenings the distribution of $B$ has density $v_s^2$. Conditioned on $B$, the two halves are independent reflected copies. Compactness and the strictly positive integrands justify differentiation. Differentiating the normalized vector gives
-
-$$
-v_s'=v_s\big(\mathbb E_s[\beta E_k\mid B]-\mathbb E_s[\beta E_k]\big).
-$$
-
-For $g_p(B)=\mathbb E_s[F_p\mid B]-\mathbb E_s[F_p]$, conditional independence gives $\mathbb E_s[g_p^2]=\operatorname{Cov}_{s,s}(F_p,F_{\theta p})$. Weighted Cauchy–Schwarz therefore gives
-
-$$
-\|v_s'\|_2^2\le\beta^2 M_i\sum_p u_{kp}
-               \operatorname{Cov}_{s,s}(F_p,F_{\theta p}).
-$$
-
-If the integral of the right side from zero to one is at most $1/30001$ in each box, then $\|v_1-v_0\|_2^2\le1/30001$. Hence $\langle v_0,v_1\rangle\ge1-1/60002$. The elementary inequality $-\log(1-x)\le x/(1-x)$ yields $I\le2/60001<1/30000$. This suffices for the same test. Conversely, failure of the pressure test at such an $h$ forces some box, an interior common weakening and a matched pair with scaled covariance above $1/30001$.
+[Mirror.target_of_matched](MirrorTarget.lean) allows a common weakening and pairs each supported plaquette with its reflected copy. The [proof guide](Mirror.md) derives the integral condition, quantifies how often large correlations must occur when the pressure test fails, and explains why a bound from two homogeneous partition functions is too large. The actual correlation estimate remains open.

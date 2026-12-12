@@ -57,7 +57,18 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Seam.effective && decls.contains `Seam.varying_partition &&
       decls.contains `Seam.physical && decls.contains `Seam.expand &&
       decls.contains `Seam.small_test && decls.contains `Seam.short_scale &&
-      decls.contains `Seam.target_of_plaquettes do
+      decls.contains `Seam.target_of_plaquettes &&
+      decls.contains `Mirror.rect_rp && decls.contains `Mirror.shift_rp &&
+      decls.contains `Mirror.unitVec_deriv && decls.contains `Mirror.path_bound &&
+      decls.contains `Mirror.speed && decls.contains `Mirror.pressure_bound &&
+      decls.contains `Mirror.test && decls.contains `Mirror.wide &&
+      decls.contains `Mirror.short_scale && decls.contains `Mirror.target_of_matched &&
+      decls.contains `Mirror.trace_bound && decls.contains `Mirror.tilt_bound &&
+      decls.contains `Mirror.integrated && decls.contains `Mirror.w_mul &&
+      decls.contains `Mirror.small_move && decls.contains `Mirror.move_upper &&
+      decls.contains `Mirror.move_lower && decls.contains `Mirror.perturbed &&
+      decls.contains `Mirror.entropy && decls.contains `Mirror.log_floor &&
+      decls.contains `Mirror.bulk && decls.contains `Mirror.running_obstruction do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

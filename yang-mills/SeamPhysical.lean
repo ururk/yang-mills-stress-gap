@@ -51,15 +51,14 @@ theorem partial_coupling (hl : (l timeAxis).val = 2*H*1) (hH : 2 ≤ H)
 def connected (l : Rect.Size) (h : ℕ) [NeZero h] (s t : ℝ) :=
   mixed (Rect.prior g l μ) (base β) (bill β (firstCut h)) (bill β (secondCut h)) s t
 
-theorem physical {h : ℕ} [NeZero h] (hl : (l timeAxis).val = 2*(2*h)*1) :
-    ∃ s ∈ Set.Ioo (0:ℝ) 1, ∃ t ∈ Set.Ioo (0:ℝ) 1,
-      interaction (Rect.prior g l μ) (Rect.axisKernel μ β 1 l) h = connected μ β l h s t := by
+theorem log_corners {h : ℕ} [NeZero h] (hl : (l timeAxis).val = 2*(2*h)*1) :
+    let Z := tilt (Rect.prior g l μ) (base β) (bill β (firstCut h)) (bill β (secondCut h))
+    interaction (Rect.prior g l μ) (Rect.axisKernel μ β 1 l) h =
+      Real.log (Z 1 1) - Real.log (Z 1 0) - Real.log (Z 0 1) + Real.log (Z 0 0) := by
   have hh := NeZero.ne h
   have hd : firstCut h ≠ secondCut h := by
     simp only [firstCut, secondCut, ne_eq, Fin.ext_iff]
     omega
-  obtain ⟨s,hs,t,ht,he⟩ := rectangle (Rect.prior g l μ) (base_cont g l β)
-    (fun _ => Real.exp_pos _) (bill_cont g l β (firstCut h)) (bill_cont g l β (secondCut h))
   have same := partial_coupling μ β hl (by omega : 2 ≤ 2*h) (firstCut h) (secondCut h)
   have e₀ : weaken β (firstCut h) (secondCut h) 0 0 = off β ∅ := by
     funext k
@@ -80,9 +79,15 @@ theorem physical {h : ℕ} [NeZero h] (hl : (l timeAxis).val = 2*(2*h)*1) :
       simp [weaken,off,hd.symm]
     simp [weaken,off,hx,hy]
   obtain ⟨h₀,h₁,h₂,h₃⟩ := four_values μ β 1 l h
-  simp only [same,e₀,e₁,e₂,e₃,off_loop,h₀,h₁,h₂,h₃] at he
-  refine ⟨s,hs,t,ht,?_⟩
-  unfold interaction connected
-  linarith only [he]
+  simp only [same,e₀,e₁,e₂,e₃,off_loop,h₀,h₁,h₂,h₃]
+  unfold interaction
+  ring
+
+theorem physical {h : ℕ} [NeZero h] (hl : (l timeAxis).val = 2*(2*h)*1) :
+    ∃ s ∈ Set.Ioo (0:ℝ) 1, ∃ t ∈ Set.Ioo (0:ℝ) 1,
+      interaction (Rect.prior g l μ) (Rect.axisKernel μ β 1 l) h = connected μ β l h s t := by
+  rw [log_corners μ β hl]
+  exact rectangle (Rect.prior g l μ) (base_cont g l β) (fun _ => Real.exp_pos _)
+    (bill_cont g l β (firstCut h)) (bill_cont g l β (secondCut h))
 
 end Seam

@@ -2,9 +2,13 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
-## Two estimates on the interacting Wilson law
+## A reflection test for the interacting Wilson law
 
-[Opposite plaquettes](yang-mills/Plaquettes.md) gives a finite-box test involving pairs of elementary plaquettes. The two strips containing them have partially weakened couplings. [Seam.target_of_plaquettes](yang-mills/SeamTarget.lean) gives the precise sufficient estimate and [Seam.short_scale](yang-mills/SeamTarget.lean) proves that it must fail at sufficiently small physical sizes. The further reduction to equal weakenings at the end of the guide remains a mathematical argument.
+[Matched plaquettes](yang-mills/Mirror.md) uses a single weakening parameter. Each plaquette is paired with its reflection across the box. [Mirror.target_of_matched](yang-mills/MirrorTarget.lean) shows that an integral bound suffices on a realized trajectory. [Mirror.short_scale](yang-mills/MirrorTarget.lean) quantifies how often the bound fails at small physical sizes. [Mirror.running_obstruction](yang-mills/MirrorBarrier.lean) proves that a particular upper estimate from homogeneous partition functions is too large at every size on fine meshes. Proving decay of the actual correlation remains open.
+
+## Related finite tests
+
+[Opposite plaquettes](yang-mills/Plaquettes.md) gives a finite-box test involving pairs of elementary plaquettes. The two strips containing them have partially weakened couplings. [Seam.target_of_plaquettes](yang-mills/SeamTarget.lean) gives the precise sufficient estimate and [Seam.short_scale](yang-mills/SeamTarget.lean) proves that it must fail at sufficiently small physical sizes.
 
 [Energy response](yang-mills/Energy.md) describes the first coupling at which the pressure test reaches its threshold. [Flow.energy_witnesses](yang-mills/FlowFrequency.lean) forces positive differences of mean action density on a positive fraction of the dyadic scales, at couplings chosen separately for those scales. [Flow.target_of_energy](yang-mills/FlowRungs.lean) identifies a sufficient upper bound on specific intervals. Establishing either sufficient estimate at the required physical sizes remains open.
 
@@ -86,7 +90,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [571 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [663 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -94,7 +98,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 3,084 logical constants from 217 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 3,342 logical constants from 247 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

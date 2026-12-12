@@ -4,9 +4,13 @@
 
 [Choosing a single gapped phase](PhaseSelection.md) gives a second route to the target. It tests unselected joint expectations of multiple pairs at widely spaced positions. In this version, only one phase needs a lower gap. The phase may be chosen after passage to the continuum. The required sign estimate is open.
 
-## Two estimates on the interacting Wilson law
+## A reflection test for the interacting Wilson law
 
-[Opposite plaquettes](Plaquettes.md) gives a finite-box test involving pairs of elementary plaquettes. The two strips containing them have partially weakened couplings. [Seam.target_of_plaquettes](SeamTarget.lean) gives the precise sufficient estimate and [Seam.short_scale](SeamTarget.lean) proves that it must fail at sufficiently small physical sizes. The further reduction to equal weakenings at the end of the guide remains a mathematical argument.
+[Matched plaquettes](Mirror.md) uses a single weakening parameter. Each plaquette is paired with its reflection across the box. [Mirror.target_of_matched](MirrorTarget.lean) shows that an integral bound suffices on a realized trajectory. [Mirror.short_scale](MirrorTarget.lean) quantifies how often the bound fails at small physical sizes. [Mirror.running_obstruction](MirrorBarrier.lean) proves that a particular upper estimate from homogeneous partition functions is too large at every size on fine meshes. Proving decay of the actual correlation remains open.
+
+## Related finite tests
+
+[Opposite plaquettes](Plaquettes.md) gives a finite-box test involving pairs of elementary plaquettes. The two strips containing them have partially weakened couplings. [Seam.target_of_plaquettes](SeamTarget.lean) gives the precise sufficient estimate and [Seam.short_scale](SeamTarget.lean) proves that it must fail at sufficiently small physical sizes.
 
 [Energy response](Energy.md) describes the first coupling at which the pressure test reaches its threshold. [Flow.energy_witnesses](FlowFrequency.lean) forces positive differences of mean action density on a positive fraction of the dyadic scales, at couplings chosen separately for those scales. [Flow.target_of_energy](FlowRungs.lean) identifies a sufficient upper bound on specific intervals. Establishing either sufficient estimate at the required physical sizes remains open.
 
@@ -80,7 +84,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 571 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 663 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -92,4 +96,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 3,084 checked constants from 217 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 3,342 checked constants from 247 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

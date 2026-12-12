@@ -10,7 +10,7 @@ open scoped Topology
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
     (μ : Measure X) [IsProbabilityMeasure μ]
 
-private theorem moment_deriv {W A D F : X → ℝ} (hW : Continuous W)
+theorem moment_deriv {W A D F : X → ℝ} (hW : Continuous W)
     (ha : Continuous A) (hd : Continuous D) (hf : Continuous F) (s : ℝ) :
     HasDerivAt (fun u => ∫ x, W x * Real.exp (u * A x + D x) * F x ∂μ)
       (∫ x, W x * Real.exp (s * A x + D x) * (F x * A x) ∂μ) s := by
