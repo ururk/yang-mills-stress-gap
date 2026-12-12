@@ -86,11 +86,12 @@ import pathlib,re
 s=pathlib.Path("audit.log").read_text()
 decls=re.findall(r"^#print axioms (\S+)",pathlib.Path("Audit.lean").read_text(),re.M)
 entries=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",s)
-assert len(set(decls))==len(decls)==281 and [x[0] for x in entries]==decls
+assert len(set(decls))==len(decls)==370 and [x[0] for x in entries]==decls
 for name,axioms in entries:
     expected={'propext','Classical.choice','Quot.sound'}
-    if name=='WilsonCut.mirror_involutive':
+    if name in {'WilsonCut.mirror_involutive', 'WilsonStrip.center_next',
+                'WilsonStrip.mirror_slice', 'WilsonStrip.shift_end'}:
         expected.remove('Classical.choice')
     assert set(axioms.replace(' ','').replace('\n','').split(','))==expected,name
-print("All 281 axiom audits passed.")
+print("All 370 axiom audits passed.")
 PY
