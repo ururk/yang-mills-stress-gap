@@ -1,0 +1,49 @@
+# A stress correlation criterion for the Yang–Mills mass gap
+
+**Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
+
+## The theorem
+
+Let $A(n)$ be the unselected Euclidean two-point function of the time-time stress component at physical separation $n$. Define $D(n)=A(n)-2A(n+1)+A(n+2)$. The hypothesis is that, for some $m>0$ and finite $K\geq0$,
+
+$$
+D(n)\leq K e^{-mn}
+\quad\text{for arbitrarily large positive integers }n.
+$$
+
+[WilsonPair.phase_gap](yang-mills/StressGap.lean#L58) proves that every phase has zero spectral projection on the open energy interval
+
+$$
+0<E<\frac{m}{6\cosh(10)}.
+$$
+
+The gap applies to the full Hilbert space in each phase. [WilsonPair.sparse_iff_common_gap](yang-mills/CommonGap.lean#L66) proves the converse at the level of existence of a positive rate. The converse uses a common gap across all phases. Without assuming the exponential bound, the moment estimates give [$n^2D(n)\to0$](yang-mills/LittleO.lean).
+
+## Assumptions and scope
+
+The input includes [a reconstructed hierarchy](yang-mills/YangMills/CorrelationHierarchy.lean#L117) and [phase reconstruction data](yang-mills/YangMills/VacuumReconstruction.lean#L139). In particular, the proof uses the holomorphic tube with a joint tempered boundary, the full-support phase mixture, locality, positive energy and the Minkowski stress commutator law. The [formalization guide](yang-mills/Formalization.md) maps these steps to the Lean declarations. The [mathematical argument](yang-mills/StressGap.md) includes an optional shear variant outside the checked proof.
+
+[StressTarget.lean](yang-mills/StressTarget.lean) relates the criterion to the [Left To Solve target](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). One formulation assumes a realized construction satisfying the decay estimate on one refinement for each simple group. A second takes the [November existence statement](yang-mills/November.lean) as an explicit input. The existence proof itself is outside this build. The earlier [Left To Solve draft reduction](https://github.com/lefttosolve2/open-math-agents/pull/270673) is a separate submission.
+
+## Reproduce the checks
+
+Use a POSIX shell, Git, Python 3.9 or later, `shasum` and Lean via elan. The toolchain and Lake manifest pin Lean 4.33.1 and Mathlib. From the repository root, run
+
+```sh
+lake exe cache get
+sh yang-mills/check.sh
+```
+
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [127 declarations](yang-mills/audit.log). Each reports only `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+
+For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
+
+```sh
+sh yang-mills/verification/replay.sh /path/to/clean/build
+```
+
+The replay checks 1,094 logical constants from 73 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+
+## Sources and attribution
+
+This formalization was developed with OpenAI Codex. [Source details](yang-mills/README.md#reproduce-the-checks) and [SHA-256 hashes](yang-mills/sources.sha256) identify the upstream files. The Left To Solve [license](yang-mills/LICENSE) and [notice](yang-mills/NOTICE) and the November interface [license](yang-mills/YangMills/LICENSE) and [notice](yang-mills/YangMills/NOTICE) accompany their respective sources.

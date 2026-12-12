@@ -1,0 +1,71 @@
+# The stress correlation criterion in Lean
+
+[WilsonPair.phase_gap](StressGap.lean#L58) proves the analytical implication in [StressGap.md](StressGap.md) for the energy density. [WilsonPair.sparse_iff_common_gap](CommonGap.lean#L66) also proves its converse at the level of existence of a positive rate. **The exponential decay estimate (W) remains open.**
+
+## Statement and assumptions
+
+Fix a hierarchy $T$ with [T.Reconstructed](YangMills/CorrelationHierarchy.lean) and a choice $P$ of [Reconstruction.Phases T](YangMills/VacuumReconstruction.lean). These are the phase and field data in the November interface. In particular, each phase has a Wightman theory, a joint tempered boundary for its holomorphic continuation, translation-invariant labels and a stress tensor implementing infinitesimal symmetries. The phase mixture has full support.
+
+Let $A(n)$ be the unselected two-point function of the grade-four time-time stress label at $0$ and $n e_t$. Write $D(n)=A(n)-2A(n+1)+A(n+2)$. The [Sparse](Sparse.lean#L15) premise is
+
+$$
+\operatorname{Re} D(n) \le K e^{-mn}
+\quad\text{for arbitrarily large positive integers }n .
+$$
+
+Lean indexes this by $j=n-1$. The rate $m$ is strictly positive. The [reality proof](Reality.lean) shows that both $A$ and $D$ have zero imaginary part. The constants can depend on the hierarchy. There is no requirement of uniformity in the gauge group.
+
+The conclusion is an **operator equality** in each phase $i$, including characters of zero individual probability,
+
+$$
+E_i\!\left(\{p:0<p_t<m/(6\cosh 10)\}\right)=0 .
+$$
+
+Here $E_i$ is the phase's actual projection-valued energy-momentum measure. No restriction is placed on the vacuum at $p_t=0$. A separate argument using the trace test supplies a finite positive-energy excitation in the selected theory.
+
+## How to read the proof
+
+| Step | Lean entry points | What the step proves |
+| --- | --- | --- |
+| Point samples | [JointBoundary](JointBoundary.lean), [TubeBoundary](TubeBoundary.lean), [ApproxIdentity](ApproxIdentity.lean), [Tube](Tube.lean) | The tube identity for shrinking positive tests and the compact moment representation follow from the phase data. |
+| Mixture | [density_ratios](StressGap.lean#L27), [PhaseDecay](PhaseDecay.lean) | Moment positivity, monotonicity, log convexity and full support turn the sparse bound on the mixture into a one-step bound in every phase. |
+| One vector | [Smear](Smear.lean), [phase_threshold](StressGap.lean#L43) | A normalized compact product test is constructed. Its energy-density vacuum vector has no spectral weight in $(0,m)$. |
+| Locality and domains | [CommCausal](CommCausal.lean), [FieldTransfer](FieldTransfer.lean), [SignalBounds](SignalBounds.lean) | The commutator is continuous, polynomially bounded and supported in an enlarged light cone. Fixed words can be moved to the adjoint side of a weak integral. |
+| Frequency support | [SpectralAverage](SpectralAverage.lean), [SpectralLift](SpectralLift.lean), [signal_spectrum](CommSpectrum.lean#L68) | The two terms vanish on product tests inside $a-\lVert k\rVert<\omega<m$, where $a=m/(3\cosh 10)$. |
+| Gaussian argument | [JointSupport](JointSupport.lean), [Obstruction](Obstruction.lean), [Barrier](Barrier.lean), [Rectangle](Rectangle.lean) | The causal and spectral bounds force any constant spatial integral of this commutator to vanish. |
+| Ward identity | [ProductWard](ProductWard.lean), [SpatialAverage](SpatialAverage.lean), [ChargeGap](ChargeGap.lean) | That spatial integral times $i$ equals the derivative of a translated word matrix element for every time slice. |
+| Full Hilbert space | [gap_of_threshold](ThresholdGap.lean#L20), [TranslateWord](TranslateWord.lean), [Dynamics](Dynamics.lean) | Constancy of the projected translates on a total family forces the entire projection on $(0,a/2)$ to vanish. |
+
+### Differences from the written derivation
+
+* The moment proof weights the approximating measures by $e^{-E}$ and extracts a limit of finite measures on $[0,1]$. This avoids constructing an unsmeared state. The smearing estimate uses projection norms and a lower bound on open sets.
+* The spectral proof keeps the vacuum component. At zero energy the forward cone forces zero spatial momentum, outside the open region tested. [FiniteApprox](FiniteApprox.lean) approximates the moving Hilbert vector with finite-dimensional projections. It needs no separability assumption on the whole space.
+* The [Gaussian tail estimate](Obstruction.lean#L19) chooses a cutoff width after the desired exponent error has been fixed. The proof obtains a uniform estimate for all sufficiently large $N$. The [central value](Charge.lean) is exact.
+* The derivative argument works with every low-energy vector and every compactly smeared word. It uses the derivative of the translated word, never an unbounded field applied to a spectral projection. The [density argument](LocalWord.lean) and [weak-to-strong derivative argument](WeakOrbit.lean) close this step.
+
+## What remains to prove
+
+[StressTarget.lean](StressTarget.lean) connects this result to the original problem in two ways.
+
+* **target_of_one_decay** needs one realized construction for every simple group, with (W) on one refinement of that construction.
+* **target_of_decay** takes the [public existence statement](November.lean) as an explicit input and a decay theorem applicable to any such realization. The local build imports the interface definitions. It does not rebuild the published existence proof.
+
+[decays_iff_finite](StressTarget.lean) relates the premise to bounds on one fixed Wilson token, with the mesh limit taken before the volume limit. [CommonGap](CommonGap.lean) proves that a uniform gap across the phases implies $D(n)\le D(1)e^{-d(n-1)}$. This converse uses a single bound applying to every phase. It gives no inference from a gap in the selected theory alone.
+
+Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) give $n^2D(n)\to0$. The example $A(n)=1/n$ in the written proof illustrates why these moment estimates alone cannot supply an exponential bound. The optional shear variant in §2.1 and the finite-cylinder transfer argument in [OneLayer.md](OneLayer.md) are outside this formalization.
+
+## Reproduction
+
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 127 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+
+The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
+
+### Kernel replay
+
+For a second check, set `build_dir` to the temporary directory printed by `check.sh`, then run the following command from the workspace root.
+
+```sh
+sh yang-mills/verification/replay.sh "$build_dir"
+```
+
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 1,094 checked constants from 73 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

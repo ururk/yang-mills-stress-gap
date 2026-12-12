@@ -1,0 +1,65 @@
+# Yang–Mills existence and mass gap
+
+**The positive lower gap remains open.** The new local results connect the [November existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L29) to the exact [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). The theorem is an explicit input to the Lean proofs. Its full proof was not built here.
+
+## One physical correlation suffices
+
+[WilsonPair.phase_gap](StressGap.lean#L58) proves in Lean that a sparse exponential bound on the second difference of the unselected energy-density correlation implies a gap of at least $m/(6\cosh 10)$ in every reconstructed phase. [CommonGap.lean](CommonGap.lean) proves the converse for a common positive gap. See the [proof and assumption map](Formalization.md) and the [mathematical argument](StressGap.md).
+
+[WilsonPair.target_of_one_decay](StressTarget.lean#L43) gives the exact Left To Solve conclusion assuming one realized construction per simple group with this estimate on one refinement. The November reconstruction data used by this argument include a Minkowski stress commutator law and all-phase tube boundary values.
+
+## What is verified locally
+
+* **Continuum and finite excitation.** [November.lean](November.lean) proves `November.existence_step`, the implication from `November.Published` to the exact R2.H1 continuum step. The stronger `November.refine_run` works for every chosen volume refinement and supplies a nonzero projection on $(0,c)$ for some finite $c>0$. [NovemberTheory.lean](NovemberTheory.lean) preserves the Wightman fields, spectral projections, operator product expansion and Wilson family. [NovemberTrace.lean](NovemberTrace.lean) transfers trace exclusion, curvature and Ward assumptions together with [WardIntegrable.lean](WardIntegrable.lean). Linearity and exclusion of the empty Wick sum force the centered trace to be nonzero. [Excitation.lean](Excitation.lean) rules out a Hilbert space consisting only of the vacuum line.
+* **Connection to the original goal.** `November.of_estimates` takes the published theorem and the two estimates below to the exact type of the main target. The weaker input to `November.of_one_run` only requires a lower gap on one realized refinement per group. A construction that works for one group alone would be insufficient.
+* **A concrete observable.** [StressCriterion.lean](StressCriterion.lean), theorem `WilsonPair.same_theory`, extracts a single fixed token for the energy density in that same continuum construction. [Reflection.lean](Reflection.lean) proves its microscopic reflection identity. [WilsonPair.lean](WilsonPair.lean) checks the lattice sites, periodic coordinates and the two ordered limits.
+* **Decay and its limits.** Let $A(n)$ be the unselected two-point function for this token at physical time separation $n$ and $D(n)=A(n)-2A(n+1)+A(n+2)$. [Moments.lean](Moments.lean) and [StressDecay.lean](StressDecay.lean) give $0\le D(n)\le 2A(1)/(n(n+1))$ under the point-pair moment representation. A weighted telescoping identity also works directly over a finite range on the lattice. [StressGap.lean](StressGap.lean) now supplies that representation using the phase data. [LittleO.lean](LittleO.lean) strengthens the estimate to $n^2D(n)\to 0$. The separate finite-cylinder transfer argument remains a written proof.
+* **If exponential decay holds.** [WilsonPhase.lean](WilsonPhase.lean) and [PhaseDecay.lean](PhaseDecay.lean) transfer a sparse finite Wilson bound to every phase and exclude low-energy weight of the indicated smeared vector using the moment and smearing properties derived in [Tube.lean](Tube.lean), [JointBoundary.lean](JointBoundary.lean) and [Smear.lean](Smear.lean). The full-support argument works even when the selected phase has probability zero. In these files $j=0$ corresponds to physical time $n=1$.
+
+## What is still needed
+
+The outstanding dynamical estimate is $D(n)\le C e^{-mn}$ for some $m>0$ at arbitrarily large integers $n$ after first taking the mesh and then the volume limit. [Sparse.lean](Sparse.lean) proves equivalence to the corresponding eventual upper bound before both limits, up to changing the constant at a fixed rate. The original estimate concerns a single physical observable across unbounded time separations. The [one-layer analysis](OneLayer.md) gives a microscopic ratio test and proves why iterating the worst-case one-step contraction cannot deliver this rate. Inverse-square decay alone allows spectral weight all the way down to zero.
+
+[Draft PR 270673](https://github.com/lefttosolve2/open-math-agents/pull/270673) is the earlier reduction of the [lower-gap step](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2). Its hypotheses range over every qualifying hierarchy. Neither of those universal estimates has been established. This repository contains the separate construction-specific results.
+
+## What the two estimates say
+
+For a finite list of fields smeared with test functions, let $x$ be the vector obtained by applying them to the vacuum. Call this list a word. Use $v=x/(1+\lVert x\rVert)$ so the vectors are bounded even when the word length increases. For the theory's diagonal spectral measure $\mu_v$, write
+
+$$L(v,t)=\int_{E>0} e^{-tE}\,d\mu_v.$$
+
+The restriction removes the zero-energy component. The two statements in the [submitted file](reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R3.lean) are as follows.
+
+1. **Individual decay.** For every word there are $b>0$ and $M$ such that $L(v,t)\le M e^{-bt}$ for all $t\ge0$.
+2. **Comparison within a sequence.** For every sequence of words form $V_n=\sum_{i<n}e^{-ni}v_i$. For some fixed index $j$, time factor $r>0$ and constant $K\ge0$, the inequality $L(V_n,n^2)\le K L(v_j,rn^2)$ holds for arbitrarily large integers $n$. All three choices and the sample times may depend on the sequence.
+
+The first estimate alone leaves a quantifier gap. In an abstract spectral example, put a unit point mass at $1/(j+1)$ for each vector in an orthonormal basis. Every finite linear combination has its own exponential decay rate, while the full spectrum approaches zero. This example concerns the inference between estimates. It makes no claim about Yang–Mills dynamics.
+
+## Why the reduction works
+
+If no reciprocal band is empty, cyclicity and density in W1 give a word $v_j$ detected by the projection onto $(0,1/(j+1))$ for each $j$. Apply the two estimates to that sequence. They bound $L(V_n,n^2)$ by $KM e^{-brn^2}$ on an unbounded set of indices.
+
+Choose a reciprocal endpoint $a<br$ and put $P=P_{(0,a)}$. Let $k$ be the first index with $Pv_k\ne0$. Its contribution to $PV_n$ has norm $e^{-nk}\lVert Pv_k\rVert$. All later terms together have norm at most $e^{-nk}n e^{-n}\lVert P\rVert$. Thus for some $c>0$ and every sufficiently large $n$,
+
+$$L(V_n,n^2)\ \ge\ c^2 e^{-2nk-an^2}.$$
+
+This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The key is that only finite sums are tested and the first term visible in a band eventually dominates every later term combined.
+
+[Converse.lean](Converse.lean) proves the reverse implication in `Spectral.lower_step_iff`. With gap $d>0$, all vectors satisfy the first bound with exponent $d$. If a sequence contains a term with mass $m>0$ below some finite positive energy $a$, use $r=d/a$. That term contributes at least $m e^{-dn^2}$ at the rescaled time. The finite sums have uniformly bounded norms for $n\ge1$, which supplies $K$. If every term has zero positive-energy mass, every finite sum does too. This proof is separate from the one-file pull request.
+
+## Other checked results
+
+* [FiniteCriterion.lean](FiniteCriterion.lean) proves `Spectral.target_iff_finite`. One can replace the spectral clause in the main target by a word carrying strictly positive energy mass and an exponential bound on $L(V_n,n^2)$ along an unbounded subsequence for every sequence of words. The exponent can depend on the sequence. [FinitePacket.lean](FinitePacket.lean) supplies the cancellation estimate and [Quadratic.lean](Quadratic.lean) proves the growth comparison.
+* [Detection.lean](Detection.lean) proves `Spectral.gap_iff_sparse`. It suffices that the states with positive excited mass and individual sparse exponential decay form a nonmeagre set in the Hilbert norm. When a gap exists these states form a residual set. [Spectral.lean](Spectral.lean) supplies the measure estimates.
+* [WordProbe.lean](WordProbe.lean) and [Probe.lean](Probe.lean) give a second test using convergent power series of word vectors. A nonzero projected coefficient ensures only countably many exceptional parameters in the open unit disk.
+* [FalseTransfer.lean](FalseTransfer.lean) proves `FalseTransfer.not_H2` for **R2.H2**, a different branch of the reduction tree. The scalar witnesses $1,20,1$ satisfy its numerical premise. For every Wilson family the bare hierarchy structure admits a zero-dimensional Hilbert space with all spectral projections zero. R2.H2 omits the physical axioms, so this refutes only that step. The project's checker disables step disproof submissions. Desk notes 2457491 and 2457504 contain the Lean proof.
+
+## Reproduce the checks
+
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 127 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 1,094 local constants across 73 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+
+The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
+
+The 18 [November interface files](YangMills) are the exact transitive imports of [YangMills.Existence](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/Existence.lean) outside Mathlib. Their hashes match the release's `SOURCES.sha256` at commit `c1bb5a5566b2bad9d593980d470439f815895317`. The [license](YangMills/LICENSE) and [notice](YangMills/NOTICE) accompany them. The [release build instructions](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/NOTES.md) specify Lean 4.32.0 and a different Mathlib. Our build compiles those interface files unchanged on Lean 4.33.1. It never imports the November challenge placeholder or the release's proof implementation. The release theorem enters as a hypothesis, so an axiom audit cannot certify its proof.

@@ -1,0 +1,40 @@
+import Lean
+import Lean.Replay
+
+/-! A second kernel check of the local declarations. Only the pinned upstream
+definitions and Mathlib are imported into the base environment. Invoke this
+script with the local module names from a successful clean build. -/
+open Lean
+
+def main (modules : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let imports : Array Import := #[
+    { module := `Mathlib },
+    { module := `YangMills.Existence },
+    { module := `OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1 },
+    { module := `OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R2 }]
+  let env ← importModules imports {}
+  let mut decls : Std.HashMap Name ConstantInfo := {}
+  for mod in modules do
+    let file ← findOLean mod.toName
+    let parts ← readModuleDataParts #[file]
+    let some (data, _) := parts.back? | throw (IO.userError s!"Missing module {mod}")
+    for name in data.constNames, ci in data.constants do
+      if let .axiomInfo _ := ci then
+        throw (IO.userError s!"Unexpected local axiom {name}")
+      -- Lean emits auxiliary compiler implementations for recursive definitions.
+      -- The checked logical definitions remain in the replay set.
+      if (ci.isUnsafe || ci.isPartial) && name == `StressGap.prefixMap._unsafe_rec then
+        IO.println s!"Skipping compiler implementation {name}"
+        continue
+      if ci.isUnsafe || ci.isPartial then
+        throw (IO.userError s!"Uncheckable local declaration {name}")
+      decls := decls.insert name ci
+  unless decls.contains `WilsonPair.target_of_one_decay && decls.contains `WilsonPair.phase_gap do
+    throw (IO.userError "Missing the main conditional declarations")
+  IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
+  let checked ← env.replay decls
+  for (name, _) in decls do
+    if (checked.toKernelEnv.find? name).isNone then
+      throw (IO.userError s!"Missing declaration after replay {name}")
+  IO.println "Kernel replay passed."
