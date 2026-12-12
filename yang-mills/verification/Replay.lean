@@ -30,7 +30,11 @@ def main (modules : List String) : IO Unit := do
       if ci.isUnsafe || ci.isPartial then
         throw (IO.userError s!"Uncheckable local declaration {name}")
       decls := decls.insert name ci
-  unless decls.contains `WilsonPair.target_of_one_decay && decls.contains `WilsonPair.phase_gap do
+  unless decls.contains `WilsonPair.target_of_one_decay && decls.contains `WilsonPair.phase_gap &&
+      decls.contains `PhaseChoice.train_iff_gap && decls.contains `PhaseChoice.target_of_one_test &&
+      decls.contains `PhaseChoice.Ratio.signs_iff_gap &&
+      decls.contains `PhaseChoice.Ratio.target_of_one_sign_test &&
+      decls.contains `PhaseChoice.Ratio.limited_iff_common do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

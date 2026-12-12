@@ -1,3 +1,6 @@
+import SignDegree
+import TrainTarget
+import RadialDecay
 import CommonGap
 import StressTarget
 import LittleO
@@ -137,3 +140,80 @@ import FalseTransfer
 #print axioms WilsonPair.LaplaceLimit.bound_of_gap
 #print axioms WilsonPair.CommonGap.bound
 #print axioms WilsonPair.sparse_iff_common_gap
+
+#print axioms PhaseChoice.select_ratio
+#print axioms PhaseChoice.ratios
+#print axioms PhaseChoice.one_gap
+#print axioms PhaseChoice.envelope_iff_gap
+#print axioms PhaseChoice.expectation
+#print axioms PhaseChoice.centered
+#print axioms PhaseChoice.shortDistance
+#print axioms PhaseChoice.center_ne
+#print axioms November.Wick.euclidean_excludes_ne
+#print axioms November.Wick.euclidean_excludes
+#print axioms PhaseChoice.recons
+#print axioms PhaseChoice.traceTest
+#print axioms PhaseChoice.continuum
+#print axioms PhaseChoice.target_of_one_envelope
+#print axioms PhaseChoice.target_of_envelope
+#print axioms PhaseChoice.eventually_above
+#print axioms PhaseChoice.odd_minimum
+#print axioms PhaseChoice.train_moment
+#print axioms PhaseChoice.train_nodes
+#print axioms PhaseChoice.ordered_read
+#print axioms PhaseChoice.shift_integral
+#print axioms PhaseChoice.shift_limit
+#print axioms PhaseChoice.iterated
+#print axioms PhaseChoice.train_shift
+#print axioms PhaseChoice.finite_moment_limit
+#print axioms PhaseChoice.finite_shift_limit
+#print axioms PhaseChoice.below_iff
+#print axioms PhaseChoice.train_envelope
+#print axioms PhaseChoice.train_iff_gap
+#print axioms PhaseChoice.tested_iff_envelope
+#print axioms PhaseChoice.target_of_one_test
+#print axioms PhaseChoice.target_of_test
+#print axioms StressPower.scaled_sinh_le
+#print axioms StressPower.kernel_le
+#print axioms StressPower.RadialRepresentation.scaled_antitone
+#print axioms StressPower.RadialRepresentation.decay
+
+#print axioms PhaseChoice.gap_of_ratios
+#print axioms PhaseChoice.positive
+#print axioms PhaseChoice.uniform_floor
+#print axioms PhaseChoice.uniform_lower
+#print axioms PhaseChoice.uniform_excitation
+#print axioms PhaseChoice.Ratio.train_moment
+#print axioms PhaseChoice.Ratio.train_nodes
+#print axioms PhaseChoice.Ratio.finite_moment_limit
+#print axioms PhaseChoice.Ratio.continuous_diff
+#print axioms PhaseChoice.Ratio.train_shift
+#print axioms PhaseChoice.Ratio.finite_shift_limit
+#print axioms PhaseChoice.Ratio.pass_ratio
+#print axioms PhaseChoice.Ratio.amplify
+#print axioms PhaseChoice.Ratio.uniform_zero
+#print axioms PhaseChoice.Ratio.pass_iff
+#print axioms PhaseChoice.Ratio.envelope
+#print axioms PhaseChoice.Ratio.selected_ratios
+#print axioms PhaseChoice.Ratio.tested_envelope
+#print axioms PhaseChoice.Ratio.criterion_iff_gap
+#print axioms PhaseChoice.Ratio.target_of_one_test
+#print axioms PhaseChoice.Ratio.target_of_test
+#print axioms PhaseChoice.Ratio.signs_of_criterion
+#print axioms PhaseChoice.Ratio.sign_ratio
+#print axioms PhaseChoice.Ratio.sign_envelope
+#print axioms PhaseChoice.Ratio.sign_test_envelope
+#print axioms PhaseChoice.Ratio.signs_iff_gap
+#print axioms PhaseChoice.Ratio.target_of_one_sign_test
+#print axioms PhaseChoice.Ratio.target_of_sign_test
+#print axioms PhaseChoice.Ratio.rdiff_lower_strong
+#print axioms PhaseChoice.Ratio.rdiff_lower
+#print axioms PhaseChoice.Ratio.integral_bound
+#print axioms PhaseChoice.Ratio.exp_bound
+#print axioms PhaseChoice.Ratio.degree_cost_strong
+#print axioms PhaseChoice.Ratio.degree_cost
+#print axioms PhaseChoice.Ratio.sign_loss
+#print axioms PhaseChoice.Ratio.limited_sparse
+#print axioms PhaseChoice.Ratio.limited_common
+#print axioms PhaseChoice.Ratio.common_single
+#print axioms PhaseChoice.Ratio.limited_iff_common

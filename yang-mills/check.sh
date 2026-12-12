@@ -86,8 +86,8 @@ import pathlib,re
 s=pathlib.Path("audit.log").read_text()
 decls=re.findall(r"^#print axioms (\S+)",pathlib.Path("Audit.lean").read_text(),re.M)
 entries=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",s)
-assert len(set(decls))==len(decls)==127 and [x[0] for x in entries]==decls
+assert len(set(decls))==len(decls)==202 and [x[0] for x in entries]==decls
 for name,axioms in entries:
     assert set(axioms.replace(' ','').replace('\n','').split(','))=={'propext','Classical.choice','Quot.sound'},name
-print("All 127 axiom audits passed.")
+print("All 202 axiom audits passed.")
 PY
