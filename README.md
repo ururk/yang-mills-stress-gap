@@ -2,6 +2,18 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
+## A test at a fixed physical scale
+
+[Pressure.md](yang-mills/Pressure.md) describes a sufficient condition involving only unmarked Wilson partition functions. On a periodic four-cube of physical side $\ell$, call the partition function $Z_\square(\ell)$. At the same mesh and bare coupling, form
+
+$$
+\Delta(s)=16\log Z_\square(2s)-\log Z_\square(4s).
+$$
+
+[Pressure.measured_double](yang-mills/PressureSeed.lean) proves $\Delta(2s)\le480\Delta(s)^2$ whenever $\Delta(s)\le1/1000$ and $s\ge2$ is an integer. [Pressure.finite_seed](yang-mills/PressureSeed.lean) gives exponential control of the three-length ratio for every larger even physical period. [WilsonStrip.target_of_seed](yang-mills/PressureTarget.lean) gives the exact conditional target. One needs a realized family per simple group and the starting estimate at a fixed $s$ along the required refinements.
+
+A [discrete factor](yang-mills/DiscreteFactor.md) can obstruct the direct estimate on the full gauge group. The [comparison theorem](yang-mills/PressureCompare.lean) allows an auxiliary Wilson law after removing constant and volume terms from the log partition function up to arbitrarily small errors at each fixed period. Finding a suitable estimate for the interacting theory remains open.
+
 ## A sufficient test with no field insertions
 
 [WilsonStrip.target_of_defect](yang-mills/ThermalPressure.lean) reduces the exact goal to a realized construction per simple gauge group and an estimate on **three unmarked Wilson partition functions**. At fixed spatial side $L$, mesh and coupling, let $Z(t)$ denote the partition function with time length $t$. The missing estimate is
@@ -64,7 +76,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [370 declarations](yang-mills/audit.log). Each reports only `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [448 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -72,7 +84,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 2,245 logical constants from 155 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 2,629 logical constants from 173 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

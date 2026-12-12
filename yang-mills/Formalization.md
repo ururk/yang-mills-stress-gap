@@ -64,9 +64,11 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 [The three-length comparison](Thermal.md) obtains (W) from an exponentially small relative defect in three partition functions. [WilsonStrip.represents](ThermalWilson.lean) verifies the transfer representation of the physical pair and the separated fourth moment directly on the Wilson lattice. [Thermal.kernel_bound](ThermalKernel.lean) derives the finite bound without requiring a unique leading eigenvalue. [Thermal.continuum](ThermalLimit.lean) handles the ordered limits and [WilsonStrip.target_of_defect](ThermalPressure.lean) gives the exact conditional conclusion.
 
+[The fixed-scale criterion](Pressure.md) starts from a numerical threshold on two cubes. [Rect.pressure_law](RectBridge.lean) proves the needed one-axis estimates for the exact Wilson integrals. [Pressure.finite_seed](PressureSeed.lean) combines doubling and interpolation. [WilsonStrip.target_of_seed](PressureTarget.lean) includes a comparison that cancels additive constant and volume terms in log partition functions. The starting threshold along a realized construction remains open.
+
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 370 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 448 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -78,4 +80,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 2,245 checked constants from 155 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 2,629 checked constants from 173 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
