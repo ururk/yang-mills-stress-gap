@@ -2,6 +2,10 @@
 
 **The positive lower gap remains open.** The new local results connect the [November existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L29) to the exact [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). The theorem is an explicit input to the Lean proofs. Its full proof was not built here.
 
+## A pressure test allowing several low-lying states
+
+[The multiplicity test](Cluster.md) allows any fixed integer $k\ge1$. The [conditional proof](ClusterTarget.lean) combines a short-box upper bound with a lower bound at the longest tested time for each transverse box. [Cluster.sign](ClusterExample.lean) shows that the test can cover a suppressed independent sign factor with $k=8$, where the original direct condition fails. [Cluster.target_of_sections](ClusterSections.lean) gives sufficient conditions using an approximation of rank at most $k$ and agreement of nearly uniform labels on opposite sections. Establishing those conditions for the interacting theory remains open.
+
 ## How much of the pressure cancels?
 
 [Packing disjoint pairs of opposite sections](Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the bound grows as $t^3(1+\log\beta)$. [Balance.uniform](BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](BalanceTarget.lean). That estimate remains open.
@@ -110,9 +114,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 947 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 1,014 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 3,955 local constants across 327 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 4,211 local constants across 352 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 

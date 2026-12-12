@@ -1,3 +1,28 @@
+import ClusterAxis
+import ClusterBase
+import ClusterClip
+import ClusterEnd
+import ClusterExample
+import ClusterFloor
+import ClusterLabel
+import ClusterLaw
+import ClusterLeak
+import ClusterLog
+import ClusterMoment
+import ClusterMono
+import ClusterPad
+import ClusterPower
+import ClusterRank
+import ClusterRankNorm
+import ClusterSections
+import ClusterSeed
+import ClusterShort
+import ClusterSign
+import ClusterSlope
+import ClusterTarget
+import ClusterTrace
+import ClusterVector
+import ClusterWave
 import BalanceAreaLimit
 import BalanceAreaLimitRunning
 import BalanceDecay
@@ -1123,3 +1148,70 @@ import FalseTransfer
 #print axioms Balance.small_tail
 #print axioms Balance.fixed_iff
 #print axioms Balance.window_iff
+#print axioms Cluster.axis
+#print axioms Cluster.clip_eq
+#print axioms Cluster.clip_le
+#print axioms Cluster.clip_min
+#print axioms Cluster.clip_mono
+#print axioms Cluster.vol_mono
+#print axioms Cluster.vol_double
+#print axioms Cluster.law
+#print axioms Cluster.gap_mono
+#print axioms Cluster.at_end
+#print axioms Cluster.direct
+#print axioms Cluster.sign
+#print axioms Cluster.Readable.lower
+#print axioms Cluster.read_floor
+#print axioms Cluster.Labels.le_one
+#print axioms Cluster.agree_nonneg
+#print axioms Cluster.agree_le
+#print axioms Cluster.agree_cont
+#print axioms Cluster.leak_nonneg
+#print axioms Cluster.leak_cont
+#print axioms Cluster.gram_label
+#print axioms Cluster.pressure_law
+#print axioms Cluster.mass_nonneg
+#print axioms Cluster.failure_nonneg
+#print axioms Cluster.mass_sum
+#print axioms Cluster.purity_labels
+#print axioms Cluster.coeff_pos
+#print axioms Cluster.factor_large
+#print axioms Cluster.factor_pos
+#print axioms Cluster.scalar
+#print axioms Cluster.moment
+#print axioms Cluster.mono
+#print axioms Cluster.pad_change
+#print axioms Cluster.corrected_drop
+#print axioms Cluster.vol_lower
+#print axioms Cluster.bump_bounds
+#print axioms Cluster.cost_control
+#print axioms Cluster.power_limit
+#print axioms Cluster.trial_cont
+#print axioms Cluster.overlap_sum
+#print axioms Cluster.overlap_sq
+#print axioms Cluster.rank
+#print axioms Cluster.trial_square
+#print axioms Cluster.trial_trace
+#print axioms Cluster.rank_norm
+#print axioms Cluster.plateau
+#print axioms Cluster.of_sections
+#print axioms Cluster.target_of_sections
+#print axioms Cluster.choose
+#print axioms Cluster.seed
+#print axioms Cluster.last_slope
+#print axioms Cluster.finite
+#print axioms Cluster.Approx.upper
+#print axioms Cluster.from_axes
+#print axioms Cluster.short_start
+#print axioms Cluster.sign_at
+#print axioms Cluster.one_at
+#print axioms Cluster.axis_slope
+#print axioms Cluster.slope
+#print axioms Cluster.of_arbitrary
+#print axioms Cluster.exponential
+#print axioms Cluster.target
+#print axioms Cluster.trace
+#print axioms Cluster.form_nonneg
+#print axioms Cluster.vector
+#print axioms Cluster.state
+#print axioms Cluster.gap_eq

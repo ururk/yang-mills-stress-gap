@@ -101,7 +101,16 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Balance.shell_surface && decls.contains `Balance.uniform &&
       decls.contains `Balance.upper && decls.contains `Balance.decay &&
       decls.contains `Balance.fixed_iff && decls.contains `Balance.window_iff &&
-      decls.contains `Balance.separation && decls.contains `Balance.target_of_fixed do
+      decls.contains `Balance.separation && decls.contains `Balance.target_of_fixed &&
+      decls.contains `Cluster.moment && decls.contains `Cluster.trace &&
+      decls.contains `Cluster.axis && decls.contains `Cluster.slope &&
+      decls.contains `Cluster.at_end && decls.contains `Cluster.pressure_law &&
+      decls.contains `Cluster.finite && decls.contains `Cluster.exponential &&
+      decls.contains `Cluster.direct && decls.contains `Cluster.sign &&
+      decls.contains `Cluster.gram_label && decls.contains `Cluster.purity_labels &&
+      decls.contains `Cluster.rank_norm && decls.contains `Cluster.short_start &&
+      decls.contains `Cluster.read_floor && decls.contains `Cluster.target &&
+      decls.contains `Cluster.target_of_sections do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls
