@@ -4,7 +4,9 @@
 
 ## What two independent Wilson configurations can show
 
-[Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for the finite-lattice log partition ratio when $0\le\beta\le1/100$. At the growing couplings required for the continuum, [Bond.running](BondRunning.lean) rules out approximations by any bounded number of nonnegative terms invariant under such exchanges. For signed terms [Bond.minimum](BondProjection.lean) computes the exact smallest error. A sufficiently small error at a bounded physical size on a realized family per group would imply the target. That estimate remains open.
+[Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for a finite-lattice log partition ratio when $0\le\beta\le1/100$. At large $\beta$ the best relative error of the [signed approximation](BondProjection.lean) tends to one, even when the number of terms grows with the lattice. [Chess.exponential](ChessObstruction.lean) bounds the error below by $1-2r^{2h}$ for any fixed $0<r<1$ once $\beta$ is large enough, uniformly over the four boxes and every separation $2h$. This rules out the signed exchange criterion on running families. The physical correlation itself remains to be estimated.
+
+The [proof guide](Chess.md) explains why the replicas can be matched even after randomizing the links between the two levels. It also gives a [joint plaquette bound](ChessTail.lean) on every even rectangular torus. For any $\delta>0$ and $q>0$, the probability that all $m$ specified distinct plaquettes have cost at least $\delta$ is at most $q^m$ at sufficiently large $\beta$.
 
 ## A pressure test allowing several low-lying states
 
@@ -118,9 +120,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 1,105 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 1,185 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 4,478 local constants across 382 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 4,770 local constants across 405 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 

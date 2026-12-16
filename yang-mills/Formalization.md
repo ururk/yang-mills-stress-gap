@@ -6,7 +6,9 @@
 
 ## What two independent Wilson configurations can show
 
-[Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for the finite-lattice log partition ratio when $0\le\beta\le1/100$. At the growing couplings required for the continuum, [Bond.running](BondRunning.lean) rules out approximations by any bounded number of nonnegative terms invariant under such exchanges. For signed terms [Bond.minimum](BondProjection.lean) computes the exact smallest error. A sufficiently small error at a bounded physical size on a realized family per group would imply the target. That estimate remains open.
+[Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for a finite-lattice log partition ratio when $0\le\beta\le1/100$. At large $\beta$ the best relative error of the [signed approximation](BondProjection.lean) tends to one, even when the number of terms grows with the lattice. [Chess.exponential](ChessObstruction.lean) bounds the error below by $1-2r^{2h}$ for any fixed $0<r<1$ once $\beta$ is large enough, uniformly over the four boxes and every separation $2h$. This rules out the signed exchange criterion on running families. The physical correlation itself remains to be estimated.
+
+The [proof guide](Chess.md) explains why the replicas can be matched even after randomizing the links between the two levels. It also gives a [joint plaquette bound](ChessTail.lean) on every even rectangular torus. For any $\delta>0$ and $q>0$, the probability that all $m$ specified distinct plaquettes have cost at least $\delta$ is at most $q^m$ at sufficiently large $\beta$.
 
 ## A pressure test allowing several low-lying states
 
@@ -108,7 +110,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,105 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,185 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -120,4 +122,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 4,478 checked constants from 382 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 4,770 checked constants from 405 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

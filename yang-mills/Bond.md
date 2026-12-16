@@ -2,7 +2,7 @@
 
 **Finite-lattice theorem.** At fixed lattice spacing, the dependence between two opposite sections decays exponentially for sufficiently small positive $\beta$. The proof uses the Wilson density directly. It works uniformly over the gauge groups in the statement and covers $0\le\beta\le 1/100$.
 
-**Continuum limitation.** On a running family, $\beta$ diverges. The path estimate becomes vacuous, and even the best approximation using a bounded number of nonnegative exchange-invariant terms has asymptotic relative error one. We also compute the exact optimum for unrestricted finite signed sums. Bounding that optimum at the required physical size remains open.
+**Continuum limitation.** On a running family, $\beta$ diverges. For a qualifying group with simple Lie algebra, [the chessboard and contour argument](Chess.md) shows that even the best unrestricted finite signed sum of exchange-invariant terms has relative error tending to one. The estimate is uniform in size and orientation.
 
 ## The estimates in one box
 
@@ -103,7 +103,7 @@ $$
 \beta\le64m^3(a+b\log\beta).
 $$
 
-[Bond.complexity](BondObstruction.lean) allows arbitrary continuous weights, a separate fixed cut per term and arbitrary sizes $h,i$. It gives a necessary condition. It leaves open what a growing number of terms or a signed sum can do.
+[Bond.complexity](BondObstruction.lean) allows arbitrary continuous weights, a separate fixed cut per term and arbitrary sizes $h,i$. This gives an explicit necessary condition at finite coupling. [Chess.signed_limit](ChessObstruction.lean) treats all finite signed sums at sufficiently large coupling.
 
 1. For each cut there are consecutive horizontal links on a line in the time direction with the first outside the cut and the second inside. Consider the plaquette joining them. After exchange, one can gauge-transform replica two at a vertex so that the mixed plaquette cost has the form $w(av)$ with $v$ Haar and $a$ fixed during averaging. The Wilson measure is unchanged by this gauge transformation. The [mixed cost](BondMixed.lean) thus has the Haar trace-cost distribution. In the original, unswapped configuration the [mean plaquette cost](BondMean.lean) is at most the mean action per site $\rho$.
 2. For any continuous test $0\le F\le1$ on nonnegative costs with $F(t)\ge1-kt$, the original value minus the swapped value gives a witness $f_j$ of zero integral against the corresponding term. The mean of $1-f_j$ under the paired Wilson law is at most $k\rho+\int F(w(v))\,d\mu(v)$, where $\mu$ is Haar probability on the group. The common lower bound $\max(-1,1-\sum_j(1-f_j))$ gives relative error at least $1-m(k\rho+\int F(w)\,d\mu)$ by [Bond.mixture](BondMixture.lean) and [Bond.lower](BondObstruction.lean).
@@ -111,8 +111,8 @@ $$
 
 For a fixed upper bound on $m$, [Bond.running](BondRunning.lean) proves that the error is eventually at least $1-\varepsilon$ for every $\varepsilon>0$, uniformly in the period and all four box shapes and sizes. The zero approximation has error one. Separately, [Bond.eventually_large](BondScale.lean) shows the explicit path bound is eventually at least one at every size. Neither conclusion is a lower bound on $1-A$.
 
-## What would suffice in the continuum
+## Why the signed test cannot work on a running family
 
 [Bond.target_of_projection](BondProjection.lean) assumes that every qualifying group has a reference and a [realized Wilson construction](README.md) with the following property. For some $K>0$, for arbitrarily late physical periods $p$, then for arbitrarily fine meshes $N$ at each such $p$, there is a positive integer $h$ with $2h\le K D_N$ and $\mathcal E\le1/60001$ in all four boxes at $\beta(N,p)$. Here $D_N$ is the inverse mesh. The conclusion has the exact type of the [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt).
 
-[Bond.too_short](BondProjection.lean) excludes arbitrarily small physical sizes on a realized family. A proof of the projection test at bounded physical size is missing. The fixed-coupling theorem does not supply it. The realization is also an explicit input to the conditional theorem.
+[Bond.too_short](BondProjection.lean) excludes arbitrarily small physical sizes on a realized family. [Chess.impossible](ChessObstruction.lean) extends this obstruction to **every size** on running families for groups with simple Lie algebra. The signed approximation cannot prove the required affinity bound. The affinity itself may still approach one.

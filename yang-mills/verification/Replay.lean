@@ -121,7 +121,13 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Bond.attain && decls.contains `Bond.optimal &&
       decls.contains `Bond.minimum && decls.contains `Bond.cost_le &&
       decls.contains `Bond.deficit && decls.contains `Bond.too_short &&
-      decls.contains `Bond.target_of_projection do
+      decls.contains `Bond.target_of_projection &&
+      decls.contains `Chess.tilted_double && decls.contains `Chess.tilted_bound &&
+      decls.contains `Chess.joint_moment && decls.contains `Chess.face_tail_small &&
+      decls.contains `Chess.mixed_integral && decls.contains `Chess.contours &&
+      decls.contains `Chess.decode && decls.contains `Chess.score_moment &&
+      decls.contains `Chess.exponential && decls.contains `Chess.obstruction &&
+      decls.contains `Chess.signed_limit && decls.contains `Chess.impossible do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

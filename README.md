@@ -4,7 +4,9 @@
 
 ## What two independent Wilson configurations can show
 
-[Exchanging links between two copies](yang-mills/Bond.md) gives a [Lean proof of exponential decay](yang-mills/BondConnection.lean) for the finite-lattice log partition ratio when $0\le\beta\le1/100$. At the growing couplings required for the continuum, [Bond.running](yang-mills/BondRunning.lean) rules out approximations by any bounded number of nonnegative terms invariant under such exchanges. For signed terms [Bond.minimum](yang-mills/BondProjection.lean) computes the exact smallest error. A sufficiently small error at a bounded physical size on a realized family per group would imply the target. That estimate remains open.
+[Exchanging links between two copies](yang-mills/Bond.md) gives a [Lean proof of exponential decay](yang-mills/BondConnection.lean) for a finite-lattice log partition ratio when $0\le\beta\le1/100$. At large $\beta$ the best relative error of the [signed approximation](yang-mills/BondProjection.lean) tends to one, even when the number of terms grows with the lattice. [Chess.exponential](yang-mills/ChessObstruction.lean) bounds the error below by $1-2r^{2h}$ for any fixed $0<r<1$ once $\beta$ is large enough, uniformly over the four boxes and every separation $2h$. This rules out the signed exchange criterion on running families. The physical correlation itself remains to be estimated.
+
+The [proof guide](yang-mills/Chess.md) explains why the replicas can be matched even after randomizing the links between the two levels. It also gives a [joint plaquette bound](yang-mills/ChessTail.lean) on every even rectangular torus. For any $\delta>0$ and $q>0$, the probability that all $m$ specified distinct plaquettes have cost at least $\delta$ is at most $q^m$ at sufficiently large $\beta$.
 
 ## A pressure test allowing several low-lying states
 
@@ -114,7 +116,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,105 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,185 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -122,7 +124,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 4,478 logical constants from 382 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 4,770 logical constants from 405 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

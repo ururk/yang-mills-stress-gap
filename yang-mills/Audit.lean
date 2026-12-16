@@ -1,3 +1,26 @@
+import ChessAction
+import ChessBad
+import ChessBase
+import ChessBoard
+import ChessContour
+import ChessDecode
+import ChessEmbed
+import ChessEmbedDisjoint
+import ChessFold
+import ChessGauge
+import ChessGrid
+import ChessLimit
+import ChessMirror
+import ChessMoment
+import ChessObstruction
+import ChessPatch
+import ChessPerm
+import ChessProbe
+import ChessProduct
+import ChessReflect
+import ChessScore
+import ChessSpread
+import ChessTail
 import BondAttain
 import BondBase
 import BondCancel
@@ -1336,3 +1359,84 @@ import FalseTransfer
 #print axioms Bond.flip_cont
 #print axioms Bond.antisymmetric
 #print axioms Bond.witness
+
+#print axioms Chess.cell_cont
+#print axioms Chess.bill_cont
+#print axioms Chess.cell_nonneg
+#print axioms Chess.anchor
+#print axioms Chess.face_le
+#print axioms Chess.total
+#print axioms Chess.shift_count
+#print axioms Chess.shift_bill
+#print axioms Chess.shift_energy
+#print axioms Chess.tilted_pos
+#print axioms Chess.tilted_shift
+#print axioms Chess.empty
+#print axioms Chess.all
+#print axioms Chess.bad
+#print axioms Chess.log_bound
+#print axioms Chess.tilted_bound
+#print axioms Chess.cheap
+#print axioms Chess.contours_nine
+#print axioms Chess.contours
+#print axioms Chess.decode
+#print axioms Chess.axis_pos
+#print axioms Chess.place_injective
+#print axioms Chess.place_bounds
+#print axioms Chess.embed
+#print axioms Chess.place_disjoint
+#print axioms Chess.twice
+#print axioms Chess.other
+#print axioms Chess.partition
+#print axioms Chess.copied
+#print axioms Chess.count_copy
+#print axioms Chess.mixed_integral
+#print axioms Chess.cost_le_one
+#print axioms Chess.connection_le_one
+#print axioms Chess.above
+#print axioms Chess.uniform
+#print axioms Chess.signed
+#print axioms Chess.no_approx
+#print axioms Chess.cost_limit
+#print axioms Chess.connection_limit
+#print axioms Chess.running
+#print axioms Chess.no_test
+#print axioms Chess.no_window
+#print axioms Chess.cell_mirror
+#print axioms Chess.cell_local
+#print axioms Chess.high_cont
+#print axioms Chess.high_face
+#print axioms Chess.moment
+#print axioms Chess.joint_moment
+#print axioms Chess.twin_moment
+#print axioms Chess.exponential
+#print axioms Chess.obstruction
+#print axioms Chess.signed_limit
+#print axioms Chess.impossible
+#print axioms Chess.offset_ne
+#print axioms Chess.patch_opp
+#print axioms Chess.patch_matches
+#print axioms Chess.tilted_spin
+#print axioms Chess.spin_copy
+#print axioms Chess.mixed_cont
+#print axioms Chess.probe_moment
+#print axioms Chess.shape_even
+#print axioms Chess.score_moment
+#print axioms Chess.half_cont
+#print axioms Chess.half_local
+#print axioms Chess.stitch_form
+#print axioms Chess.tilted_time
+#print axioms Chess.tilted_double
+#print axioms Chess.probe_cont
+#print axioms Chess.detectable
+#print axioms Chess.rare
+#print axioms Chess.score_cont
+#print axioms Chess.score_nonneg
+#print axioms Chess.cover
+#print axioms Chess.spread
+#print axioms Chess.siteEvent_closed
+#print axioms Chess.faceEvent_closed
+#print axioms Chess.site_tail
+#print axioms Chess.face_tail
+#print axioms Chess.site_tail_small
+#print axioms Chess.face_tail_small
