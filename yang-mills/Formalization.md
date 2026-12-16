@@ -4,6 +4,12 @@
 
 [Choosing a single gapped phase](PhaseSelection.md) gives a second route to the target. It tests unselected joint expectations of multiple pairs at widely spaced positions. In this version, only one phase needs a lower gap. The phase may be chosen after passage to the continuum. The required sign estimate is open.
 
+## A uniform bound on the Wilson pressure
+
+For a periodic four-cube of side $2t$, let $P_\beta(t)=t^{-4}\log Z_\beta(2t)$ and $p_\beta$ be its infinite-volume limit at fixed coupling. [Frost.pressure_rate](FrostSurface.lean) proves $0\le P_\beta(t)-p_\beta\le A/t$ for $\beta\ge1$, $t\ge2$ and $\log\beta\le t$, with $A$ independent of the coupling. The [proof guide](Frost.md) explains how relative entropy cancels a growing factor in the earlier estimate.
+
+The total excess is therefore bounded by $At^3$. A gap would follow from a sufficiently small **absolute** excess on a suitable realized trajectory for each group. [Frost.test_iff](FrostTarget.lean) shows that this sufficient condition can be tested after removing configurations containing large connected sets of high-action plaquettes. The [omitted fraction](FrostRestricted.lean) is at most $1/F$ for the logarithmic cutoff in the guide, where $F$ counts plaquettes. The smallness estimate itself remains open.
+
 ## What two independent Wilson configurations can show
 
 [Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for a finite-lattice log partition ratio when $0\le\beta\le1/100$. At large $\beta$ the best relative error of the [signed approximation](BondProjection.lean) tends to one, even when the number of terms grows with the lattice. [Chess.exponential](ChessObstruction.lean) bounds the error below by $1-2r^{2h}$ for any fixed $0<r<1$ once $\beta$ is large enough, uniformly over the four boxes and every separation $2h$. This rules out the signed exchange criterion on running families. The physical correlation itself remains to be estimated.
@@ -16,7 +22,7 @@ The [proof guide](Chess.md) explains why the replicas can be matched even after 
 
 ## How much of the pressure cancels?
 
-[Packing disjoint pairs of opposite sections](Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the bound grows as $t^3(1+\log\beta)$. [Balance.uniform](BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](BalanceTarget.lean). That estimate remains open.
+[Packing disjoint pairs of opposite sections](Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the original bound grows as $t^3(1+\log\beta)$. [Balance.uniform](BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](BalanceTarget.lean). That estimate remains open.
 
 ## A shrinking interval of Wilson actions
 
@@ -110,7 +116,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,185 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,286 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -122,4 +128,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 4,770 checked constants from 405 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 5,068 checked constants from 433 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

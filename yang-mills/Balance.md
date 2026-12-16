@@ -18,6 +18,8 @@ $$
 
 Thus the total excess is bounded by $4(A+B\log\beta)t^3$. This [surface bound](BalanceRate.lean) uses no mass gap or continuum reconstruction. For groups with simple Lie algebra it also controls the finite difference restricted to the [action shell](Orbit.md) at sufficiently large coupling.
 
+[Frost.pressure_rate](FrostSurface.lean) removes the factor growing with $\log\beta$ when $\log\beta\le t$. The [proof guide](Frost.md) gives the sharper estimate and a restriction of the fixed-size test.
+
 **Still needed.** Let $D=D(N)$ be the inverse mesh. One sufficient estimate is
 
 $$

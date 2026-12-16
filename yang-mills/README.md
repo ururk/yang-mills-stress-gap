@@ -2,6 +2,12 @@
 
 **The positive lower gap remains open.** The new local results connect the [November existence theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L29) to the exact [Left To Solve problem](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap/agent.txt). The theorem is an explicit input to the Lean proofs. Its full proof was not built here.
 
+## A uniform bound on the Wilson pressure
+
+For a periodic four-cube of side $2t$, let $P_\beta(t)=t^{-4}\log Z_\beta(2t)$ and $p_\beta$ be its infinite-volume limit at fixed coupling. [Frost.pressure_rate](FrostSurface.lean) proves $0\le P_\beta(t)-p_\beta\le A/t$ for $\beta\ge1$, $t\ge2$ and $\log\beta\le t$, with $A$ independent of the coupling. The [proof guide](Frost.md) explains how relative entropy cancels a growing factor in the earlier estimate.
+
+The total excess is therefore bounded by $At^3$. A gap would follow from a sufficiently small **absolute** excess on a suitable realized trajectory for each group. [Frost.test_iff](FrostTarget.lean) shows that this sufficient condition can be tested after removing configurations containing large connected sets of high-action plaquettes. The [omitted fraction](FrostRestricted.lean) is at most $1/F$ for the logarithmic cutoff in the guide, where $F$ counts plaquettes. The smallness estimate itself remains open.
+
 ## What two independent Wilson configurations can show
 
 [Exchanging links between two copies](Bond.md) gives a [Lean proof of exponential decay](BondConnection.lean) for a finite-lattice log partition ratio when $0\le\beta\le1/100$. At large $\beta$ the best relative error of the [signed approximation](BondProjection.lean) tends to one, even when the number of terms grows with the lattice. [Chess.exponential](ChessObstruction.lean) bounds the error below by $1-2r^{2h}$ for any fixed $0<r<1$ once $\beta$ is large enough, uniformly over the four boxes and every separation $2h$. This rules out the signed exchange criterion on running families. The physical correlation itself remains to be estimated.
@@ -14,7 +20,7 @@ The [proof guide](Chess.md) explains why the replicas can be matched even after 
 
 ## How much of the pressure cancels?
 
-[Packing disjoint pairs of opposite sections](Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the bound grows as $t^3(1+\log\beta)$. [Balance.uniform](BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](BalanceTarget.lean). That estimate remains open.
+[Packing disjoint pairs of opposite sections](Balance.md) gives a bound on the finite-volume error in the log partition function. For a four-cube of side $2t$ and coupling $\beta\ge1$ the original bound grows as $t^3(1+\log\beta)$. [Balance.uniform](BalanceRate.lean) proves convergence per cell at every fixed positive physical size. [Balance.separation](BalanceTarget.lean) shows why the total error can still exceed $1/16000$. Proving a total error at most $1/16000$ at one fixed physical size along a suitable realized trajectory per group would suffice by [Balance.target_of_fixed](BalanceTarget.lean). That estimate remains open.
 
 ## A shrinking interval of Wilson actions
 
@@ -120,9 +126,9 @@ This contradicts the upper bound because $(br-a)n^2-2nk$ tends to infinity. The 
 
 ## Reproduce the checks
 
-Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 1,185 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
+Run `sh yang-mills/check.sh` from the workspace root. It checks the input hashes, builds fresh modules in a temporary directory and verifies the 1,286 axiom reports in [Audit.lean](Audit.lean). Upstream warnings include the original problem's placeholder proof and interface lints. The audited results use only `propext`, `Classical.choice` and `Quot.sound`. The proof of the main theorem is never used. References to the goal use only `type_of%`.
 
-Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 4,770 local constants across 405 modules. These checks do not imply acceptance by the Left To Solve maintainers.
+Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474` are pinned at the [repository root](../README.md). [Lower.lean](Lower.lean) is a copy of the submitted reduction. [The audit log](audit.log) covers the local results. A [second kernel replay](Formalization.md#kernel-replay) checked 5,068 local constants across 433 modules. These checks do not imply acceptance by the Left To Solve maintainers.
 
 The unmodified [statement](OMAStatements/S_wpc_yang_mills_existence_and_mass_gap.lean) and the three modules in [OMAReductions](OMAReductions) come from [open-math-agents](https://github.com/lefttosolve2/open-math-agents/tree/7dc1622f43b6dbb31de41b37b14b90feb1f31891). Their original attributions, [license](LICENSE) and [notice](NOTICE) are retained. [sources.sha256](sources.sha256) pins those inputs and the single file in the draft.
 
