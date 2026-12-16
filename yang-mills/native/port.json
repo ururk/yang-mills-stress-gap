@@ -1,0 +1,179 @@
+{
+  "YM/Cells/Packing.lean": {
+    "edits": [
+      [
+        24,
+        25,
+        "  have := S.side_four m p; dsimp [half]; omega\n",
+        "  exact (Nat.mul_div_cancel' (dvd_trans (by decide : 2 ∣ 4) (S.side_four m p))).symm\n"
+      ]
+    ],
+    "sha256": "5daef0bb38490f46e4a1e09d8de793c61f038bf45a9bc49eea18dfedc3ea8d3d"
+  },
+  "YM/Euclid/OtherPlanes.lean": {
+    "edits": [
+      [
+        36,
+        36,
+        "",
+        "  exact fun _ => ⟨rfl,rfl,rfl⟩\n"
+      ],
+      [
+        66,
+        66,
+        "",
+        "  exact fun _ => ⟨rfl,rfl⟩\n"
+      ]
+    ],
+    "sha256": "5533a1bafb054f7dc6bfff87080d24f2cc812e6c91085c6799be2771af58181c"
+  },
+  "YM/Euclid/Table.lean": {
+    "edits": [
+      [
+        106,
+        107,
+        "  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [vals]\n",
+        "  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [vals] <;> rfl\n"
+      ]
+    ],
+    "sha256": "64566c4329a02b89ca6c20cb32a3e813f9a5f0c306e0b05d8c2828d076d863a9"
+  },
+  "YM/Euclid/Words.lean": {
+    "edits": [
+      [
+        105,
+        105,
+        "",
+        "  exact fun _ => ⟨rfl,rfl⟩\n"
+      ]
+    ],
+    "sha256": "2b02014e64a1c94d5fdd4346cab3e6b79be0193ea39bfc2185e27f519b0c40b4"
+  },
+  "YM/Exterior/Complex.lean": {
+    "edits": [
+      [
+        35,
+        36,
+        "  · intro b _ hb; simp only [coord,mem_singleton,dif_neg hb]\n",
+        "  · intro b _ hb\n    exact dif_neg (show b ∉ (coord i).val from fun h => hb (mem_singleton.mp h))\n"
+      ]
+    ],
+    "sha256": "e56bda3b92e7340136d9caa92a83c801909e9528c957773058082781878b9ab0"
+  },
+  "YM/Gauge/Lie.lean": {
+    "edits": [
+      [
+        110,
+        111,
+        "  simp only [map_pow, b, MonoidHom.coe_mk, OneHom.coe_mk, hu]\n",
+        "  rw [map_pow]\n  exact congrArg (fun z : G.Mat => z ^ n) hu\n"
+      ]
+    ],
+    "sha256": "15170ee3f08f07c9c2db978f9ca39f7fbeea0fac1ad2198fd5e14f8dc605a0c7"
+  },
+  "YM/Gauge/Nearest.lean": {
+    "edits": [
+      [
+        85,
+        86,
+        "  exact add_comm (G.colorMat p.1) ↑p.2\n",
+        "  change G.colorMat p.1 + p.2.val = (1:G.Mat) * p.2.val + G.colorMat p.1\n  rw [one_mul, add_comm]\n"
+      ]
+    ],
+    "sha256": "e73bc181cc9e2e62af5ac6be8f2a7bda94283675f235c85546c314946c31728f"
+  },
+  "YM/Labels/Jet.lean": {
+    "edits": [
+      [
+        103,
+        103,
+        "",
+        "  rfl\n"
+      ]
+    ],
+    "sha256": "c45fccdd9fda2e91c5267e888f77b2140e5cbcf923eeb627df74d7c48f29635d"
+  },
+  "YM/MS/KoszulProduct.lean": {
+    "edits": [
+      [
+        42,
+        42,
+        "",
+        "       · rw [t [] rfl, mul_zero]\n       · rw [h [] rfl, zero_mul]\n"
+      ]
+    ],
+    "sha256": "4f7d23fe05e563709aa21f199552abe90302d19de05db00766faeb049151dc76"
+  },
+  "YM/MS/LandauMatch.lean": {
+    "edits": [
+      [
+        35,
+        36,
+        "      · intro z x; rcases i with ⟨⟨_|k,_|_⟩,s⟩ <;> rcases j with ⟨⟨_|l,_|_⟩,u⟩ <;> norm_num [bare,wfield,dim,Complex.real_smul,k_scale, zpow_natCast] <;> ring_nf; exact Or.inl rfl\n",
+        "      · intro z x; rcases i with ⟨⟨_|k,_|_⟩,s⟩ <;> rcases j with ⟨⟨_|l,_|_⟩,u⟩ <;> norm_num [bare,wfield,dim,Complex.real_smul,k_scale, zpow_natCast] <;> ring_nf\n"
+      ]
+    ],
+    "sha256": "2790dbfec53ca37fb7ca055707cb35c63977f738938ab666efb681f4c0ff139a"
+  },
+  "YM/MS/MomentumCharge.lean": {
+    "edits": [
+      [
+        26,
+        27,
+        "    row a x h:= by obtain ⟨i,hi,rfl⟩:=mem_map.mp h; simpa [transfer,field,travel] using (mem_filter.mp hi).2 }\n",
+        "    row a x h:= by obtain ⟨i,hi,rfl⟩:=mem_map.mp h; simpa [transfer,field,travel] using! (mem_filter.mp hi).2 }\n"
+      ],
+      [
+        31,
+        32,
+        "    simp only [Shift.hook,move, LinearMap.sum_apply,LinearMap.smul_apply, Finset.sum_map, travel, Function.Embedding.coeFn_mk]\n",
+        "    simp only [Shift.hook,move, LinearMap.sum_apply,LinearMap.smul_apply, Finset.sum_map]\n    change (∑ b ∈ transfer p a, Z.table a b q • D (b,q) F) = _\n"
+      ]
+    ],
+    "sha256": "1337993adcc3f704ef6c7dcacb1e6bd14dcd95113082918b2eabd9d7b4095ec0"
+  },
+  "YM/MS/Motif/Vary.lean": {
+    "edits": [
+      [
+        23,
+        24,
+        "    funext l; unfold quash tip; simp only [LinearMap.mk₂_apply,coin,mul_zero]; exact map_zero (allocate ..) -- cost\n",
+        "    funext l; rw [quamped, tip]; simp only [coin,mul_zero]; exact map_zero (allocate ..) -- cost\n"
+      ]
+    ],
+    "sha256": "9fa24e438ece07ed6f8a5a8ea3d71d2a4b1f6e5738cc61b5bb4d95d3875394fe"
+  },
+  "YM/MS/Puff/Subsets.lean": {
+    "edits": [
+      [
+        19,
+        20,
+        "    simp only [subs,Finset.mem_map,Finset.mem_powerset,Embedding.coeFn_mk,Prod.mk.injEq]; grind\n",
+        "    rw [subs,Finset.mem_map]\n    constructor\n    · rintro ⟨w,hw,h⟩\n      change (w,S \\ w) = (p,q) at h\n      obtain ⟨rfl,rfl⟩ := Prod.mk.inj h\n      exact ⟨Finset.mem_powerset.mp hw,rfl⟩\n    · rintro ⟨hp,rfl⟩\n      exact ⟨p,Finset.mem_powerset.mpr hp,rfl⟩\n"
+      ]
+    ],
+    "sha256": "9041d0d271d43f8627fadd530249f0b051dd8867a50edd86667cf2e38252005b"
+  },
+  "YM/Space/Orthogonal.lean": {
+    "edits": [
+      [
+        124,
+        125,
+        "  simp [reflect, ortho_move, act, mirror, eq_comm]\n",
+        "  by_cases h : i = a\n  · subst i\n    simp [reflect, ortho_move, act, mirror]\n  · simp [reflect, ortho_move, act, mirror, h, Ne.symm h]\n"
+      ]
+    ],
+    "sha256": "4ef281558342b14fea1654e6889029585d0fde7fce4e8f0cad766b3878c9a793"
+  },
+  "YangMills/MaxwellReference.lean": {
+    "edits": [
+      [
+        42,
+        43,
+        "    Wick.Occ.graph, Wick.Occ.corners, Finset.prod_filter, Wick.Occ.edge, Wick.Occ.partner]\n",
+        "    Wick.Occ.graph, Wick.Occ.corners, Wick.Occ.edge, Wick.Occ.partner]\n  refine Finset.sum_congr rfl fun s _ => ?_\n  exact Finset.prod_filter _ _\n"
+      ]
+    ],
+    "sha256": "d9aa49647568fc01addcdf3a22dad7845ee1b8cc57b9b1111f742fad5fe56c3f"
+  }
+}

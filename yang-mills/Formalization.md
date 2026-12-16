@@ -6,13 +6,15 @@
 
 ## A test using two Wilson partition functions
 
-For spatial side $2H$, fix $u=\lfloor c\log H\rfloor$ in physical units before selecting the mesh. Let $Z_j$ be the periodic Wilson integral with time length $2j$, at the same coupling and spacing in both boxes. [Count.target_of_boxes](CountTwoBoxes.lean) gives the exact conditional theorem. On a realized family with the [microscopic symmetry laws](CountAxes.lean), it suffices to show
+For spatial side $2H$, put $u=\lfloor c\log H\rfloor$. Let $Z_j$ be the periodic Wilson integral with time length $2j$ in physical units, at the same coupling and spacing in both boxes. The remaining pressure estimate is
 
 $$
 \log Z_u-\frac{u}{H}\log Z_H\le\delta\log H
 $$
 
-for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes. The constants and family may depend on the group. [The proof](Count.md) counts low-energy transfer states and uses a spatial difference of the stress tensor to control their contribution. The estimate remains open. The [proposed instantiation of the symmetry laws](PartnerBridge.md) from the November construction also needs verification.
+for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes for each such volume. The constants and family may depend on the group.
+
+[NativeStress.target_of_matched](native/NativeMatched.lean) proves the exact conditional result. For each qualifying group it suffices to have a November matched run meeting this bound. [The symmetry proof](native/README.md) derives the needed axis exchange from the matching data. [The analytic argument](Count.md) uses the exchange to control the contribution of low-energy transfer states. An [alternative criterion](Count.md#a-test-on-one-normalized-two-section-law) uses only the mutual information between two opposite sections of the shorter box. The matching existence theorem is an explicit hypothesis in `NativeStress.target`. Its full upstream proof and the two-box estimate remain outside this verification.
 
 ## A uniform bound on the Wilson pressure
 
@@ -126,7 +128,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,441 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,459 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -138,4 +140,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 5,664 checked constants from 485 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 5,716 checked constants from 492 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

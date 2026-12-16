@@ -4,13 +4,15 @@
 
 ## A test using two Wilson partition functions
 
-For spatial side $2H$, fix $u=\lfloor c\log H\rfloor$ in physical units before selecting the mesh. Let $Z_j$ be the periodic Wilson integral with time length $2j$, at the same coupling and spacing in both boxes. [Count.target_of_boxes](yang-mills/CountTwoBoxes.lean) gives the exact conditional theorem. On a realized family with the [microscopic symmetry laws](yang-mills/CountAxes.lean), it suffices to show
+For spatial side $2H$, put $u=\lfloor c\log H\rfloor$. Let $Z_j$ be the periodic Wilson integral with time length $2j$ in physical units, at the same coupling and spacing in both boxes. The remaining pressure estimate is
 
 $$
 \log Z_u-\frac{u}{H}\log Z_H\le\delta\log H
 $$
 
-for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes. The constants and family may depend on the group. [The proof](yang-mills/Count.md) counts low-energy transfer states and uses a spatial difference of the stress tensor to control their contribution. The estimate remains open. The [proposed instantiation of the symmetry laws](yang-mills/PartnerBridge.md) from the November construction also needs verification.
+for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes for each such volume. The constants and family may depend on the group.
+
+[NativeStress.target_of_matched](yang-mills/native/NativeMatched.lean) proves the exact conditional result. For each qualifying group it suffices to have a November matched run meeting this bound. [The symmetry proof](yang-mills/native/README.md) derives the needed axis exchange from the matching data. [The analytic argument](yang-mills/Count.md) uses the exchange to control the contribution of low-energy transfer states. An [alternative criterion](yang-mills/Count.md#a-test-on-one-normalized-two-section-law) uses only the mutual information between two opposite sections of the shorter box. The matching existence theorem is an explicit hypothesis in `NativeStress.target`. Its full upstream proof and the two-box estimate remain outside this verification.
 
 ## A uniform bound on the Wilson pressure
 
@@ -132,7 +134,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,441 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,459 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -140,7 +142,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 5,664 logical constants from 485 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 5,716 logical constants from 492 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 

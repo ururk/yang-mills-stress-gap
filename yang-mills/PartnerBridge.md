@@ -1,6 +1,8 @@
 # Reflected partners in the November construction
 
-**The abstract averaging and selection steps are verified in Lean.** Applying them to the concrete November source is a proposed instantiation. The [published theorem](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L27-L40) gives a run satisfying [`Realizes`](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/Existence.lean#L18-L46). [Count.Axes](CountAxes.lean) states the five extra laws on a degree-four fiber. The proposed strengthening uses the concrete construction inside that proof to supply them. It leaves `Count.Window run.family` open.
+**Verified for the November matching interface.** [NativeStress.admissible_rotates](native/NativeAdmissible.lean) proves closure under the microscopic axis swap. The [two reflected parts](Count.md#when-the-rotated-insertion-is-not-fixed-by-time-reflection) of a swapped token suffice. This argument works before selecting a hierarchy. [NativeStress.target_of_matched](native/NativeMatched.lean) still needs a matched construction and the two-box estimate for its family, as detailed in the [verification guide](native/README.md).
+
+The direct approach below also identifies what the two tokens project to. [NativeStress.from_final](native/NativeFinal.lean) proves the identities for a native final table. The corollary `paired_of_final` takes compatibility with the public time-time projection as an explicit hypothesis. The additional selection argument at the end is optional and remains a source-level proposal.
 
 ## A pair on one refinement
 
@@ -28,7 +30,7 @@ The coefficient $1/4$ is real. Both $J_t$ and $J_0$ fix $a$ by permutation of th
 
 **Insertions.** For $N\ge A.\mathrm{ref}\ 4$, apply [`Family.rotated` and `Family.reality`](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YM/Source/Construction.lean#L73-L97) with `F.room.cutoff`. At $m_t$ and zero translation, applying rotation to the conjugate vector and using reality gives the displayed reflection identity for either fixed vector, exactly as in [the native reflection proof](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/WilsonProof/NativeSupport/IssuedRuns/FinalWilsonData.lean#L14-L60). At $s$ and zero translation, `affine s 0 x` is $sx$ since $s=s^{-1}$. All [rotated steps](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YM/Lattice/Path.lean#L27-L34) from positive links remain positive, so [`pull s 0 U`](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YM/Lattice/Path.lean#L143-L146) is $s^*U$. Reading `rotated` from right to left gives the second identity pointwise.
 
-## Keep the witnesses through selection
+## An alternative proposal for keeping witnesses through selection
 
 For $g.\mathrm{IsSimple}$, repeat [`jointExistence` lines 32–74](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/Comparators/Existence/Solution.lean#L32-L74) with $A=R.\mathrm{family}$. Keep the same lattice data $D$ and point table. Strengthen the local assertion `each request` before its use of choice to
 

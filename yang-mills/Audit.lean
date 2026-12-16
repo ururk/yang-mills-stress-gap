@@ -1,3 +1,10 @@
+import DualInformation
+import DualSlices
+import DualEven
+import DualGram
+import DualSlope
+import DualSplit
+import DualTarget
 import CountAxes
 import CountAxis
 import CountBase
@@ -1778,3 +1785,22 @@ import FalseTransfer
 #print axioms Count.mixed_majorant
 #print axioms Count.difference_laplace
 #print axioms Count.controls
+
+#print axioms Count.even_swap
+#print axioms Count.dual_gram
+#print axioms Count.both_majorant
+#print axioms Count.uniform_both
+#print axioms Count.split_token
+#print axioms Count.Parts.pair
+#print axioms Count.Parts.along
+#print axioms Count.rotated_gap
+#print axioms Count.rotated_growth
+#print axioms Count.rotated_decays
+#print axioms Count.boxes_decay
+#print axioms Count.target_of_rotation
+#print axioms Count.info_ratio
+#print axioms Count.window_of_info
+#print axioms Count.boxes_of_info
+#print axioms Count.info_decay
+#print axioms Count.info_growth
+#print axioms Count.target_of_info

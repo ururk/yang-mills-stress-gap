@@ -142,7 +142,12 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Count.target_of_short && decls.contains `Count.paired_of_axes &&
       decls.contains `Count.target_of_axes && decls.contains `Count.box_eq &&
       decls.contains `Count.window_iff_excess && decls.contains `Count.window_iff_fixed &&
-      decls.contains `Count.box_test && decls.contains `Count.target_of_boxes do
+      decls.contains `Count.box_test && decls.contains `Count.target_of_boxes &&
+      decls.contains `Count.split_token && decls.contains `Count.even_swap &&
+      decls.contains `Count.dual_gram && decls.contains `Count.rotated_growth &&
+      decls.contains `Count.boxes_decay && decls.contains `Count.target_of_rotation &&
+      decls.contains `Count.info_ratio && decls.contains `Count.boxes_of_info &&
+      decls.contains `Count.info_growth && decls.contains `Count.target_of_info do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls
