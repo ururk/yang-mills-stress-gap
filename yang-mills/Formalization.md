@@ -4,6 +4,16 @@
 
 [Choosing a single gapped phase](PhaseSelection.md) gives a second route to the target. It tests unselected joint expectations of multiple pairs at widely spaced positions. In this version, only one phase needs a lower gap. The phase may be chosen after passage to the continuum. The required sign estimate is open.
 
+## A test using two Wilson partition functions
+
+For spatial side $2H$, fix $u=\lfloor c\log H\rfloor$ in physical units before selecting the mesh. Let $Z_j$ be the periodic Wilson integral with time length $2j$, at the same coupling and spacing in both boxes. [Count.target_of_boxes](CountTwoBoxes.lean) gives the exact conditional theorem. On a realized family with the [microscopic symmetry laws](CountAxes.lean), it suffices to show
+
+$$
+\log Z_u-\frac{u}{H}\log Z_H\le\delta\log H
+$$
+
+for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes. The constants and family may depend on the group. [The proof](Count.md) counts low-energy transfer states and uses a spatial difference of the stress tensor to control their contribution. The estimate remains open. The [proposed instantiation of the symmetry laws](PartnerBridge.md) from the November construction also needs verification.
+
 ## A uniform bound on the Wilson pressure
 
 For a periodic four-cube of side $2t$, let $P_\beta(t)=t^{-4}\log Z_\beta(2t)$ and $p_\beta$ be its infinite-volume limit at fixed coupling. [Frost.pressure_rate](FrostSurface.lean) proves $0\le P_\beta(t)-p_\beta\le A/t$ for $\beta\ge1$, $t\ge2$ and $\log\beta\le t$, with $A$ independent of the coupling. The [proof guide](Frost.md) explains how relative entropy cancels a growing factor in the earlier estimate.
@@ -116,7 +126,7 @@ Without (W), [LittleO](LittleO.lean) and [density_moments](StressGap.lean#L22) g
 
 ## Reproduction
 
-Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,286 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
+Run `sh yang-mills/check.sh` from the workspace root. The script checks the pinned input hashes, compiles into a new temporary directory, and compares the 1,441 declarations in [Audit.lean](Audit.lean) with their axiom reports. The [saved report](audit.log) lists the results. See the [build notes](README.md) for the toolchain.
 
 The upstream problem contains a placeholder proof. References to the original target in [StressTarget.lean](StressTarget.lean) take only its type via `type_of%`. The audit rejects any dependency outside `propext`, `Classical.choice` and `Quot.sound`. A successful audit checks the conditional theorems, leaving the mathematical hypotheses in their statements.
 
@@ -128,4 +138,4 @@ For a second check, set `build_dir` to the temporary directory printed by `check
 sh yang-mills/verification/replay.sh "$build_dir"
 ```
 
-[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 5,068 checked constants from 433 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.
+[Replay.lean](verification/Replay.lean) loads Mathlib and the upstream interfaces as the base environment. It sends the local logical declarations through Lean's kernel again and checks that each is present afterward. The [replay log](verification/replay.log) records 5,664 checked constants from 485 local modules. The compiler-generated runtime helper `StressGap.prefixMap._unsafe_rec` is excluded. The logical definition of `StressGap.prefixMap` and the proofs using it were replayed. Both checks use the Lean kernel.

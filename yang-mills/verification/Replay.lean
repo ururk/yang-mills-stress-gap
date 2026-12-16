@@ -132,7 +132,17 @@ def main (modules : List String) : IO Unit := do
       decls.contains `Frost.information_uniform && decls.contains `Frost.physical_rate &&
       decls.contains `Frost.scaled_tail && decls.contains `Frost.ribbon_tail &&
       decls.contains `Frost.clean_loss && decls.contains `Frost.restricted_bound &&
-      decls.contains `Frost.test_iff && decls.contains `Frost.target_of_restricted do
+      decls.contains `Frost.test_iff && decls.contains `Frost.target_of_restricted &&
+      decls.contains `Count.split && decls.contains `Count.gram &&
+      decls.contains `Count.normalized && decls.contains `Count.target &&
+      decls.contains `Count.gram_linear && decls.contains `Count.uniform &&
+      decls.contains `Count.difference_laplace && decls.contains `Count.spatial_static &&
+      decls.contains `Count.recover_iff && decls.contains `Count.response_gap &&
+      decls.contains `Count.short_gap && decls.contains `Count.growth &&
+      decls.contains `Count.target_of_short && decls.contains `Count.paired_of_axes &&
+      decls.contains `Count.target_of_axes && decls.contains `Count.box_eq &&
+      decls.contains `Count.window_iff_excess && decls.contains `Count.window_iff_fixed &&
+      decls.contains `Count.box_test && decls.contains `Count.target_of_boxes do
     throw (IO.userError "Missing the main conditional declarations")
   IO.println s!"Replaying {decls.size} local constants from {modules.length} modules"
   let checked ← env.replay decls

@@ -2,6 +2,16 @@
 
 **Conditional result in Lean 4.** Given the reconstruction data described below, exponential decay of a single energy-density correlation's second difference implies a positive lower spectral gap in every reconstructed phase. **Proving that decay for the Wilson theory remains open.** This repository does not claim a solution to the Yang–Mills existence and mass gap problem.
 
+## A test using two Wilson partition functions
+
+For spatial side $2H$, fix $u=\lfloor c\log H\rfloor$ in physical units before selecting the mesh. Let $Z_j$ be the periodic Wilson integral with time length $2j$, at the same coupling and spacing in both boxes. [Count.target_of_boxes](yang-mills/CountTwoBoxes.lean) gives the exact conditional theorem. On a realized family with the [microscopic symmetry laws](yang-mills/CountAxes.lean), it suffices to show
+
+$$
+\log Z_u-\frac{u}{H}\log Z_H\le\delta\log H
+$$
+
+for some $c>0$ and $0\le\delta<1/2$, at arbitrarily large volume indices and then arbitrarily fine meshes. The constants and family may depend on the group. [The proof](yang-mills/Count.md) counts low-energy transfer states and uses a spatial difference of the stress tensor to control their contribution. The estimate remains open. The [proposed instantiation of the symmetry laws](yang-mills/PartnerBridge.md) from the November construction also needs verification.
+
 ## A uniform bound on the Wilson pressure
 
 For a periodic four-cube of side $2t$, let $P_\beta(t)=t^{-4}\log Z_\beta(2t)$ and $p_\beta$ be its infinite-volume limit at fixed coupling. [Frost.pressure_rate](yang-mills/FrostSurface.lean) proves $0\le P_\beta(t)-p_\beta\le A/t$ for $\beta\ge1$, $t\ge2$ and $\log\beta\le t$, with $A$ independent of the coupling. The [proof guide](yang-mills/Frost.md) explains how relative entropy cancels a growing factor in the earlier estimate.
@@ -122,7 +132,7 @@ lake exe cache get
 sh yang-mills/check.sh
 ```
 
-The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,286 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
+The check script verifies the input hashes, builds in a fresh temporary directory, and audits [1,441 declarations](yang-mills/audit.log). Each uses at most `propext`, `Classical.choice` and `Quot.sound`. The upstream problem statement deliberately contains a placeholder. The reduction uses only its type.
 
 For the additional [kernel replay](yang-mills/verification/replay.log), pass the directory printed on the first line of the check script.
 
@@ -130,7 +140,7 @@ For the additional [kernel replay](yang-mills/verification/replay.log), pass the
 sh yang-mills/verification/replay.sh /path/to/clean/build
 ```
 
-The replay checks 5,068 logical constants from 433 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
+The replay checks 5,664 logical constants from 485 local modules. The compiler-generated runtime helper for `prefixMap` is excluded. The logical definition is checked.
 
 ## Sources and attribution
 
